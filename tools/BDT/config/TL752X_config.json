@@ -1,0 +1,663 @@
+{
+  "chip_name": "TL752X",
+  "chip_type": "0x3c",
+  "sram_base_addr": "0x40000000",
+  "version": "1.0",
+  "data_type_list": "byte, half_word, word",
+  "bit_operation_list": "set_bit, clear_bit, toggle_bit, right_shift, left_shift",
+  "register_bases": {
+    "reg_src_base": "0xa0200000",
+    "reg_src_base_n22": "0x50000000",
+    "reg_src_base_dsp": "0xb0000000",
+    "reg_pmu_base": "0xa0120000",
+    "reg_cpr_base": "0xa0000000",
+    "reg_swire_base": "0xa02d0000",
+    "reg_mspi_base": "0xA00A0000",
+    "reg_trace_pc_base": "0x80140100"
+  },
+  "functions": {
+    "analog_write_byte": {
+      "description": "Write Analog Byte",
+      "params": ["addr", "data"],
+      "operations": [
+        {
+          "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+          "address": "reg_alg_base",
+          "offset": "3",
+          "value": "1"
+        },
+        {
+          "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+          "address": "reg_alg_base",
+          "offset": "0",
+          "value": "$40"
+        },
+        {
+          "interface": "core_write",                                   
+          "type": "byte",
+          "size": "1",
+          "address": "reg_alg_base",
+          "offset": "4",
+          "value": "$41"
+        },
+	    {
+		  "interface": "core_write",
+		  "type": "byte",
+		  "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "2",
+		  "value": "$40",
+		  "bit_operation_cnt": "3",
+		  "bit_operation": "clear_bit",
+		  "mask": "0xFFFFFEFF",
+		  "bit_operation_2": "right_shift",
+		  "mask_2": "1",
+		  "bit_operation_3": "set_bit",
+		  "mask_3": "0x60"
+	    },
+        {
+          "interface": "delay",
+          "ms": 0
+        },
+        {
+          "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+          "address": "reg_alg_base",
+          "offset": "2",
+          "value": "0x00"
+        }
+      ],
+      "return": 1
+    },
+    "analog_write_2bytes": {
+      "description": "Write Analog 2Bytes",
+      "params": ["addr", "data"],
+      "operations": [
+        {
+          "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+          "address": "reg_alg_base",
+          "offset": "3",
+          "value": "2"
+        },
+        {
+          "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+          "address": "reg_alg_base",
+          "offset": "0",
+          "value": "$40"
+        },
+        {
+          "interface": "core_write",
+          "type": "half-word",
+          "size": "1",
+          "address": "reg_alg_base",
+          "offset": "4",
+          "value": "$41"
+        },
+	    {
+		  "interface": "core_write",
+		  "type": "byte",
+		  "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "2",
+		  "value": "$40",
+		  "bit_operation_cnt": "3",
+		  "bit_operation": "clear_bit",
+		  "mask": "0xFFFFFEFF",
+		  "bit_operation_2": "right_shift",
+		  "mask_2": "1",
+		  "bit_operation_3": "set_bit",
+		  "mask_3": "0x60"
+	    },
+        {
+          "interface": "delay",
+          "ms": 0
+        },
+        {
+          "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+          "address": "reg_alg_base",
+          "offset": "2",
+          "value": "0x00"
+        }
+      ],
+      "return": 1
+    },
+    "analog_write_4bytes": {
+      "description": "Write Analog 4Bytes",
+      "params": ["addr", "data"],
+      "operations": [
+        {
+          "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+          "address": "reg_alg_base",
+          "offset": "3",
+          "value": "4"
+        },
+        {
+          "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+          "address": "reg_alg_base",
+          "offset": "0",
+          "value": "$40"
+        },
+        {
+          "interface": "core_write",
+          "type": "word",
+          "size": "1",
+          "address": "reg_alg_base",
+          "offset": "4",
+          "value": "$41"
+        },
+	    {
+		  "interface": "core_write",
+		  "type": "byte",
+		  "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "2",
+		  "value": "$40",
+		  "bit_operation_cnt": "3",
+		  "bit_operation": "clear_bit",
+		  "mask": "0xFFFFFEFF",
+		  "bit_operation_2": "right_shift",
+		  "mask_2": "1",
+		  "bit_operation_3": "set_bit",
+		  "mask_3": "0x60"
+	    },
+        {
+          "interface": "delay",
+          "ms": 0
+        },
+        {
+          "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+          "address": "reg_alg_base",
+          "offset": "2",
+          "value": "0x00"
+        }
+      ],
+      "return": 1
+    },
+	"analog_read_byte": {
+	  "description": "Read Analog Byte",
+	  "params": ["addr"],
+	  "operations": [
+		{
+		  "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "0",
+		  "value": "$0"
+		},
+		{
+		  "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "3",
+		  "value": "0x01"
+		},
+	    {
+		  "interface": "core_write",
+		  "type": "byte",
+		  "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "2",
+		  "value": "$0",
+		  "bit_operation_cnt": "3",
+		  "bit_operation": "clear_bit",
+		  "mask": "0xFFFFFEFF",
+		  "bit_operation_2": "right_shift",
+		  "mask_2": "1",
+		  "bit_operation_3": "set_bit",
+		  "mask_3": "0x40"
+	    },
+		{
+		  "interface": "delay",
+		  "ms": 0
+		},
+		{
+		  "interface": "core_read",
+          "type": "byte",
+          "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "4",
+		  "store_var": "0"
+		},
+		{
+		  "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "2",
+		  "value": "0x00"
+		}
+	  ],
+	  "return": 1
+	},
+	"analog_read_2bytes": {
+	  "description": "Read Analog 2Bytes",
+	  "params": ["addr"],
+	  "operations": [
+		{
+		  "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "0",
+		  "value": "$0"
+		},
+		{
+		  "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "3",
+		  "value": "0x02"
+		},
+	    {
+		  "interface": "core_write",
+		  "type": "byte",
+		  "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "2",
+		  "value": "$0",
+		  "bit_operation_cnt": "3",
+		  "bit_operation": "clear_bit",
+		  "mask": "0xFFFFFEFF",
+		  "bit_operation_2": "right_shift",
+		  "mask_2": "1",
+		  "bit_operation_3": "set_bit",
+		  "mask_3": "0x40"
+	    },
+		{
+		  "interface": "delay",
+		  "ms": 0
+		},
+		{
+		  "interface": "core_read",
+          "type": "half-word",
+          "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "4",
+		  "store_var": "0"
+		},
+		{
+		  "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "2",
+		  "value": "0x00"
+		}
+	  ],
+	  "return": 1
+	},
+	"analog_read_4bytes": {
+	  "description": "Read Analog 4Bytes",
+	  "params": ["addr"],
+	  "operations": [
+		{
+		  "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "0",
+		  "value": "$0"
+		},
+		{
+		  "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "3",
+		  "value": "0x04"
+		},
+	    {
+		  "interface": "core_write",
+		  "type": "byte",
+		  "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "2",
+		  "value": "$0",
+		  "bit_operation_cnt": "3",
+		  "bit_operation": "clear_bit",
+		  "mask": "0xFFFFFEFF",
+		  "bit_operation_2": "right_shift",
+		  "mask_2": "1",
+		  "bit_operation_3": "set_bit",
+		  "mask_3": "0x40"
+	    },
+		{
+		  "interface": "delay",
+		  "ms": 0
+		},
+		{
+		  "interface": "core_read",
+          "type": "word",
+          "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "4",
+		  "store_var": "0"
+		},
+		{
+		  "interface": "core_write",
+          "type": "byte",
+          "size": "1",
+		  "address": "reg_alg_base",
+		  "offset": "2",
+		  "value": "0x00"
+		}
+	  ],
+	  "return": 1
+	},
+	"reset_flash": {
+	  "description": "Reset Flash",
+	  "operations": [
+		{
+		  "interface": "core_read",
+          "type": "word",
+          "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0xac",
+		  "store_var": "3"
+		},
+	    {
+		  "interface": "core_write",
+		  "type": "byte",
+		  "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0xac",
+		  "value": "$3",
+		  "bit_operation": "set_bit",
+		  "mask": "0x08"
+	    }
+	  ],
+	  "return": 1
+	},
+	"reset_sram": {
+	  "description": "Reset SRAM",
+	  "operations": [
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_pmu_base",
+		  "offset": "0x10",
+		  "value": "0x20000000"
+	    },
+		{
+		  "interface": "core_read",
+          "type": "word",
+          "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x00",
+		  "store_var": "4"
+		},
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x00",
+		  "value": "$4",
+		  "bit_operation_cnt": "2",
+		  "bit_operation": "clear_bit",
+		  "mask": "0x00000001",
+		  "bit_operation_2": "set_bit",
+		  "mask_2": "0x00010000"
+	    },
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_pmu_base",
+		  "offset": "0x10",
+		  "value": "0x00000000"
+	    },
+		{
+		  "interface": "core_read",
+          "type": "word",
+          "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x00",
+		  "store_var": "5"
+		},
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x00",
+		  "value": "$5",
+		  "bit_operation_cnt": "2",
+		  "bit_operation": "set_bit",
+		  "mask": "0x00000001",
+		  "bit_operation_2": "set_bit",
+		  "mask_2": "0x00010000"
+	    },
+		{
+		  "interface": "core_read",
+          "type": "word",
+          "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x20",
+		  "store_var": "6"
+		},
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x20",
+		  "value": "$6",
+		  "bit_operation_cnt": "2",
+		  "bit_operation": "set_bit",
+		  "mask": "0x00000001",
+		  "bit_operation_2": "set_bit",
+		  "mask_2": "0x00010000"
+	    },
+		{
+		  "interface": "core_read",
+          "type": "word",
+          "size": "1",
+		  "address": "reg_pmu_base",
+		  "offset": "0x08",
+		  "store_var": "7"
+		},
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_pmu_base",
+		  "offset": "0x08",
+		  "value": "$7",
+		  "bit_operation_cnt": "2",
+		  "bit_operation": "set_bit",
+		  "mask": "0x00000001",
+		  "bit_operation_2": "set_bit",
+		  "mask_2": "0x00010000"
+	    },
+		{
+		  "interface": "core_read",
+          "type": "word",
+          "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x24",
+		  "store_var": "8"
+		},
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x24",
+		  "value": "$8",
+		  "bit_operation_cnt": "2",
+		  "bit_operation": "set_bit",
+		  "mask": "0x00000001",
+		  "bit_operation_2": "set_bit",
+		  "mask_2": "0x00010000"
+	    }
+	  ],
+	  "return": 1
+	},
+	"clear_status": {
+	  "description": "Clear Status",
+	  "operations": [
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_pmu_base",
+		  "offset": "0x08",
+		  "value": "0x00010000"
+	    },
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x24",
+		  "value": "0x00010000"
+	    },
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x20",
+		  "value": "0x00010000"
+	    },
+		{
+		  "interface": "core_read",
+          "type": "word",
+          "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x24",
+		  "store_var": "6"
+		},
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x24",
+		  "value": "$6",
+		  "bit_operation_cnt": "2",
+		  "bit_operation": "clear_bit",
+		  "mask": "0x00000001",
+		  "bit_operation_2": "set_bit",
+		  "mask_2": "0x00010000"
+	    },
+		{
+		  "interface": "core_read",
+          "type": "word",
+          "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x18",
+		  "store_var": "4"
+		},
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x18",
+		  "value": "$4",
+		  "bit_operation_cnt": "2",
+		  "bit_operation": "clear_bit",
+		  "mask": "0x00000400",
+		  "bit_operation_2": "set_bit",
+		  "mask_2": "0x04000000"
+	    },
+		{
+		  "interface": "core_read",
+          "type": "word",
+          "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x10",
+		  "store_var": "5"
+		},
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x10",
+		  "value": "$5",
+		  "bit_operation_cnt": "2",
+		  "bit_operation": "clear_bit",
+		  "mask": "0x00000400",
+		  "bit_operation_2": "set_bit",
+		  "mask_2": "0x04000000"
+	    },
+		{
+		  "interface": "core_read",
+          "type": "word",
+          "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x30",
+		  "store_var": "6"
+		},
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x30",
+		  "value": "$6",
+		  "bit_operation_cnt": "2",
+		  "bit_operation": "clear_bit",
+		  "mask": "0x00000c00",
+		  "bit_operation_2": "set_bit",
+		  "mask_2": "0x0c000000"
+	    }
+	  ],
+	  "return": 1
+	},
+	"stall_mcu": {
+	  "description": "Stall MCU",
+	  "operations": [
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_pmu_base",
+		  "offset": "0x08",
+		  "value": "0x00010000"
+	    },
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x24",
+		  "value": "0x00010000"
+	    },
+	    {
+		  "interface": "core_write",
+		  "type": "word",
+		  "size": "1",
+		  "address": "reg_cpr_base",
+		  "offset": "0x20",
+		  "value": "0x00010000"
+	    }
+	  ],
+	  "return": 1
+	}
+  }
+}

@@ -1,0 +1,4 @@
+TC setchip TL721X
+TC ac
+TC ulf 0 0
+TC rf 0 16

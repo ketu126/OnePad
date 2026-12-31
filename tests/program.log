@@ -1,0 +1,1 @@
+PASS local server, image manifest, mock backup/erase/write/verify/reset, 4 failure cases, both PHY sets

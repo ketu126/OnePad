@@ -1,0 +1,72 @@
+18/18 tests passed
+test_cursor113
+PASS cursor: all 256 axis codes x speeds 0..24, Y, reverse, dead zone, FN, dual, busy, keyboard
+
+test_curves111
+PASS V1.11 curve pages, validation, stick, gyro, bank isolation and cross triggers
+
+test_jitter
+arrived=48000 processed=48000 discarded=0 usb=48000
+
+test_latency
+PASS 16348 compact and 36 fallback packets
+PASS 1k bursts 48000 ordered real points, gap counters, phase search
+
+test_merge
+PASS: WebHID calibration without shoulder, stale and off-center rejection
+PASS: analog trigger
+PASS: gyro gate, opposite stick, mouse and keys
+PASS: gyro cutoff, interpolation, axis inversion
+PASS: 3 full turns and center
+PASS: triple, turbo, FN, diagonal and ring, gyro
+PASS: neutral, merge, invalid frames, timeout boundary, independent release, reconnect
+PASS: 3 in-flight game reports, ordered drain
+PASS: dual RF queue, 24000 unique reports, no forced repeats, 8-12 bit resolution
+PASS: 250 to 8000 USB transfers/s with simulated host
+PASS: TX wrap, slot convergence, queued tap and release, four retained tail samples before fresh axis
+PASS: staggered XInput, 24000 USB completions / 3s, both sides active
+PASS: 25% right batch loss for 3s, left unaffected, RF/SPI counters wrap
+PASS: stalled host bounded backlog and drops accounted
+PASS radial dead zones, circle and native travel
+
+test_motion
+PASS: 32000 FIFO samples, delayed DMA, no repeats
+PASS: 8000 FIFO samples, empty FIFO, motion activity, two timers, disabled stages, PB6
+PASS: DMA fault -> direct SPI recovery
+
+test_native
+PASS: descriptors, WebHID, XUSB, DS4, IMU and HID
+
+test_perf112
+PASS V1.12 2500500 stick comparisons, gyro cache, RF masks, timing/reset/wrap
+
+test_radio109
+PASS dual V1.09 staggered bursts, 80000 USB completions in 10 simulated seconds
+PASS V1.09 lost taps, held key, sequence wrap, ACK, filtering, telemetry, reset and frame bounds
+
+test_ring
+PASS ring 50..80, release, return, all modes, diagonal, legacy, off
+
+test_scan
+PASS: 96000 mock conversions, 32000 GPIO scans, 8000 fresh points, PB6
+
+test_store111
+PASS legacy migration, dual slot persistence, all eight pages and CRC fallback
+
+test_touch114
+PASS touch baseline, both electrodes, compact RF, telemetry, FN, gyro gates, mapping, release, invalid
+
+test_wheel115
+PASS wheel: atomic pages, trigger capture, stick, tilt, gyro cursor, display toggle, chords, FN-safe cancellation, dwell and confirmation
+
+test_wired
+PASS wired XInput
+
+test_left
+PASS TL hand 0: 16384 key chords, 4096 axis values, trigger, pair, debounce and standby
+
+test_right
+PASS TL hand 1: 16384 key chords, 4096 axis values, trigger, pair, debounce and standby
+
+test_tl3228
+PASS TL3228X: 14 pins, ADC, 262144 RF length/tag/side cases, ACK, EP0 HID/XInput/DS4
