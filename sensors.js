@@ -2,7 +2,7 @@
  const tuning=$('editor').parentElement;
  tuning.classList.add('tuning');
  tuning.insertAdjacentHTML('beforeend',`
- <div id="stickLive"><div class="track"><span></span><b></b></div><div><strong>摇杆预览</strong><p id="extent"></p></div></div>
+ <div id="stickLive"><div class="track"><span></span><b></b></div><div><strong>摇杆输入</strong><p id="extent"></p></div></div>
  <div id="gyroLive"><strong>角速度 · °/s</strong> <small id="gyroSource"></small>
  ${['X','Y','Z'].map(axis=>'<div class="gauge">'+axis+'<i><b></b></i><output></output></div>').join('')}</div>
  <div id="gyroTools"></div>
@@ -11,6 +11,7 @@
  $('stage').insertAdjacentHTML('beforeend','<div id="gyroChart" hidden></div>');
  const chart=$('gyroChart'),tools=$('gyroTools');
  let page=2;
+ const gyroExpanded=new Set();
  const steps=['','摇杆居中后确认','松开摇杆按键','沿边缘转动三圈','回到中心后确认','保持静止后确认','正在采集零偏，请勿移动'];
  function calibration(){
    const n=window.calSteps[side];
@@ -43,6 +44,7 @@
      const lo=+$('ringStart').value,hi=+$('ringEnd').value;
      const hit=r.live&&lo>0&&radius>=lo&&radius<=hi;
      $('stickRing').classList.toggle('inRange',hit);
+     $('stickRing').querySelector('.ringMeter i').style.left=radius+'%';
      $('ringState').textContent=!r.live?'等待输入':hit?'区间内':'区间外';
    }
    $('gyroSource').textContent=sim?'模拟预览':r.imu?'传感器':'离线预览';
@@ -148,6 +150,18 @@
      if(curve[1]&2)for(let k=16;k<=28;k+=2)
        field('gain'+k,curve[k]+' °/s',null,curve[k+1],v=>{curve[k+1]=v;save()},60)
    }
+   // Keep the gate and output visible; detailed filter and bus settings are opt-in.
+   function disclosure(label,selector){
+     const controls=[...tools.querySelectorAll(selector)];
+     if(!controls.length)return;
+     const block=document.createElement('details');
+     block.innerHTML='<summary>'+label+'</summary>';
+     block.open=gyroExpanded.has(label);
+     block.ontoggle=()=>{if(block.isConnected)gyroExpanded[block.open?'add':'delete'](label)};
+     block.append(...controls);tools.append(block)
+   }
+   disclosure('速度阈值与平滑','label:has(#gp4,#gp5,#gp6,#gp7,#gp8,#gp9,#gp10)');
+   disclosure('采样率与 SPI','label:has([data-sampling],#imuLimit),#spi8k,#maxImu');
    graph()
  }
  window.gyroRefresh=()=>{refreshSwitches();calibration();if(page===4)render()};
@@ -160,5 +174,5 @@
    cal.hidden=i!==2&&i!==4;
    gyroRefresh();drawSensors()
  };
- showSensors(2)
+ showSensors(0)
 })();

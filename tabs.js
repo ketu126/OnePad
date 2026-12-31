@@ -20,6 +20,7 @@
  }
  const hands=switches('hand'),banks=switches('bank');
  function refresh(){
+   document.body.dataset.side=side;
    for(const [group,index] of [[hands,side],[banks,gyroBank(side)-1]]){
      [...group.children].forEach((button,i)=>{
        button.classList.toggle('active',i===index);
@@ -51,9 +52,13 @@
      advanced.hidden=!pages.has(i);
      for(const el of advanced.children)
        el.hidden=el!==advanced.firstElementChild&&el!==$('result')&&!pages.get(i)?.includes(el);
-     for(const id of ['layer','duplicate','blankLayer'])$(id).hidden=i!==1;
+     for(const id of ['layer','duplicate','blankLayer'])$(id).hidden=i!==1&&!(id==='layer'&&i===10);
      if(!editor.hidden)tab=[0,2,3][i-2];
-     $('hand').value=side;render();edit();refresh();
+     $('hand').value=side;
+     // Rebuild mapping selectors only for pages that display them.
+     if([1,10,11].includes(i))render();
+     if(!editor.hidden)edit();
+     refresh();
    };
  }
 })();

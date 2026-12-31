@@ -161,15 +161,17 @@ function preview(r,p){
 }
 $('cards').innerHTML=names.map((a,i)=>'<article><div class="row"><span class="badge">'+(i?'R':'L')+'</span><h2>'+(i?'右':'左')+'手柄</h2><small class="push" id="status'+i+'"></small></div><div class="row monitor"><div class="scope"><em></em><b></b></div><div class="stats"><div class="line">摇杆 X / Y <output></output></div><div class="line">扳机 <output></output></div><progress max="255"></progress><div class="line">六轴 <output></output></div></div></div><div class="keys">'+a.map(n=>'<span>'+n+'</span>').join('')+'</div></article>').join('');
 function draw(){
+ window.renderDevice?.();
  window.drawTouch?.();
  document.querySelectorAll('article').forEach((el,i)=>{
  const r=raw[i],p=cfg[i],a=preview(r,p),o=el.querySelectorAll('output'),dot=el.querySelector('b'),ring=el.querySelector('em');
+ $('status'+i).classList.toggle('live',r.live);
  $('status'+i).textContent=role&&role!==i+1?'未接入':sim?'模拟数据':r.live?'已连接 · #'+r.seq:'离线';
  dot.style.left=a[0]/2.55+'%';dot.style.top=a[1]/2.55+'%';ring.style.width=ring.style.height=p[7]+'%';
  o[0].value=a[0]+' / '+a[1];o[1].value=Math.round(a[2]/2.55)+'%';o[2].value=r.imu?'在线':'—';el.querySelector('progress').value=a[2];
  el.querySelectorAll('.keys span').forEach((s,k)=>s.classList.toggle('on',!!(r.buttons&(1<<k))));
  });
- window.gyroLiveUpdate?.();window.drawSensors?.();let r=raw[side];
+ $('fineCenter')?.update(raw[side]);window.gyroLiveUpdate?.();window.drawSensors?.();let r=raw[side];
  if($('trigBar')){
  const v=preview(r,cfg[side])[2];$('trigBar').value=v;
  $('trigNow').textContent=!r.live?'等待输入':(cfg[side][14]&2)&&!r.analog?'未收到 PB6 数据':'原始值 '+r.t+'　行程 '+Math.round(v/2.55)+'%';
@@ -202,6 +204,26 @@ function setupTrigger(p){
   p[12]=start;p[13]=r.t;edit();changed();$('trigHint').textContent='两端已采集，请等待顶部提示保存完成。'
  }
 }
+// Keep basic tuning visible and retain disclosure state across hand/bank changes.
+const stickSections=new Set();
+function groupStick(){
+ const fields=$('editor').firstElementChild;
+ if(!$('stickMappings'))return;
+ function group(name,items){
+   const details=document.createElement('details');
+   details.innerHTML='<summary>'+name+'</summary>';
+   details.open=stickSections.has(name);
+   details.ontoggle=()=>{if(details.isConnected)stickSections[details.open?'add':'delete'](name)};
+   details.append(...items.filter(Boolean));fields.append(details)
+ }
+ const mappings=$('stickMappings').parentElement,center=$('fineCenter');
+ const direction=fields.querySelector('[data-k="9"]').parentElement;
+ const gain=fields.querySelector('[data-k="8"]').parentElement;
+ const mode=$('shapeMode');
+ if(mode)mode.closest('.line').after(gain);
+ group('输出与外圈映射',[mappings]);
+ group('方向与中心微调',[direction,center,$('cal')]);
+}
 function edit(){
  window.gyroRefresh?.();
  const p=cfg[side];
@@ -223,6 +245,7 @@ function edit(){
    window.stickOutputEditor?.(fields,side)
  }
  if(tab===2)setupTrigger(p);
+ if(tab===0)groupStick();
  $('editor').querySelectorAll('[data-k]').forEach(el=>el.oninput=()=>{
  let k=+el.dataset.k,v=+el.value;
  if(k===12)v=Math.min(v,p[13]-10);if(k===13)v=Math.max(v,p[12]+10);
@@ -242,7 +265,7 @@ $('left').onclick=()=>{side=0;$('hand').value=0;edit()};$('right').onclick=()=>{
 function controls(){
  $('left').disabled=role===2;
  $('right').disabled=role===1;
- $('mode').textContent=device?'● '+roles[role]:sim?'◉ 模拟模式':'○ 未连接';
+ $('mode').textContent=device?roles[role]:sim?'模拟模式':'未连接';
  $('connect').textContent=device?'断开连接':'连接设备';
  $('demo').textContent=sim?'停止模拟':'启动模拟';
  $('demo').disabled=busy||!!device;$('connect').disabled=busy;
@@ -298,6 +321,7 @@ async function action(fn){
 $('connect').onclick=()=>action(async()=>{
  if(device){await window.flushBoard();if(device){await disconnect();notice('已断开，草稿保留。')}return}
  if(!navigator.hid)throw Error('此环境没有 WebHID，请在桌面 Chrome / Edge 的安全上下文中打开。');
+ if($('syncState').textContent.includes('离线草稿')&&!confirm('连接后会用设备设置覆盖离线草稿。继续连接吗？如需保留，请取消并在「配置管理」导出 JSON。'))return;
  const [d]=await navigator.hid.requestDevice({filters:[[0x1a86,0xfe0a],[0x1a86,0xfe08],[0x1a86,0xfe09],[0x054c,0x09cc]].map(([vendorId,productId])=>({vendorId,productId,usagePage:0xff42,usage:1}))});
  if(!d)return;
  let detected=0;try{await d.open();const info=await feature(d,2);if(![7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].includes(info[47])||info[45]>2)throw Error("请使用 OnePad V1.15 固件");detected=info[46];if(detected>2)throw Error('设备角色未知');await readConfig(d);showUSB(info[45])}catch(e){if(d.opened)await d.close();throw e}

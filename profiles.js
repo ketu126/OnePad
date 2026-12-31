@@ -294,7 +294,9 @@ function render(){
    };window.drawTouch()
  }
  list.slice(0,14).forEach((title,k)=>{
-  if(k===10)return;const row=document.createElement('label');const caption=document.createElement('span');caption.textContent=title;caption.style.gridColumn='1/-1';row.append(caption);
+  if(k===10)return;const row=document.createElement('label');const caption=document.createElement('span');row.dataset.button=k;caption.textContent=names[hand()][k];
+  const pin=document.createElement('small');pin.className='pin';pin.textContent=pins[k];caption.append(pin);
+  caption.style.gridColumn='1/-1';row.append(caption);
   for(let j=0;j<3;j++)field($('matrix'),row,p,4*k+j,k<7&&!j?{...actions,255:'沿用'}:actions).ariaLabel=title+' 输出 '+(j+1);
   field($('matrix'),row,p,4*k+3,null,30).title='连发 Hz'
  })

@@ -1,16 +1,31 @@
 (()=>{
 const main=document.querySelector('main'),nav=$('primary'),panel=document.createElement('div'),stage=document.createElement('aside'),bank=document.querySelectorAll('.switch')[1];
 panel.id='panel';stage.id='stage';
-stage.innerHTML='<div class="caption"><b>OnePad</b>　 /　 3D 预览</div><div id="model"></div><div id="views"><button>正面</button><button>背面</button><button>复位</button></div><small>拖动旋转　·　滚轮缩放</small>';
-stage.insertAdjacentHTML('beforeend','<div id="wheelStage" hidden></div>');
+stage.innerHTML=`
+ <div class="caption"><span id="modelHint">拖动旋转  ·  滚轮缩放</span></div>
+ <div id="model"></div>
+ <div id="views" aria-label="预览角度"><button>正面</button><button>背面</button><button aria-pressed="true">立体</button></div>
+ <div id="viewTools"><button id="resetView" aria-label="复位视角" title="复位视角"></button><button id="expand" aria-label="放大预览" title="放大预览"></button></div>
+ <div id="wheelStage" hidden></div>`;
 const top=main.firstElementChild;top.id='top';
 const extra=document.createElement('section');extra.hidden=true;extra.id='hardware';
 const status=document.createElement('div');status.id='pageTitle';
-panel.append(status);
+
 for(const el of [...main.children])if(el!==top&&el!==nav)panel.append(el);
 panel.append(extra);main.append(bank,nav,panel,stage);
-bank.id='banks';bank.ariaOrientation='vertical';nav.ariaOrientation='horizontal';
+bank.id='banks';bank.classList.remove('switch');bank.ariaOrientation='vertical';nav.ariaOrientation='vertical';
 const paths={
+ play:'M6 4v16l13-8z',stop:'M5 5h14v14H5z',
+ menu:'M3 5h18M3 12h18M3 19h18',
+ usb:'M12 20V3m-3 3 3-4 3 4M5 10v3l7 4 7-6V8M4 9a1 1 0 1 0 2 0 1 1 0 1 0-2 0M18 7h2v2h-2zM10 20a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+ down:'m6 9 6 6 6-6',right:'m9 6 6 6-6 6',
+ rotate:'M3 10a9 9 0 1 1 1 7M3 4v6h6',
+ expand:'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5',
+ close:'M6 6l12 12M6 18 18 6',
+ help:'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2.2m0 3h.01',
+ home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ mouse:'M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0zM12 6v4',
+
  monitor:'M2 12h5l3-8 4 16 3-8h5',
  wheel:'M12 2a10 10 0 1 0 .01 0M12 8a4 4 0 1 0 .01 0M12 2v6m0 8v6M2 12h6m8 0h6M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4',
  touch:'M5 10a7 7 0 1 1 14 0 M8 10a4 4 0 1 1 8 0 M10.5 14V9a1.5 1.5 0 0 1 3 0v4l5 1q2 .5 1 3l-2 5h-7l-5-6q-1-3 2-2l3 2z',
@@ -32,17 +47,101 @@ const paths={
 };
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
 const header=document.querySelector('header>div');
-header.querySelector('strong').insertAdjacentHTML('afterbegin',icon('pad'));
-header.querySelector('small').textContent='TL3228X  /  V0.01';
-header.insertBefore($('syncState'),$('mode'));header.insertBefore($('demo'),$('mode'));
+const mark='<svg aria-hidden="true" viewBox="0 0 46 32"><path fill="currentColor" fill-rule="evenodd" d="M14 1H31L26 8H15L9 24H20L17 31H4Q-1 31 1 25L8 6Q10 1 14 1ZM31 1H42Q47 1 45 7L41 18Q40 22 35 22H27L24 31H17L23 15H34L37 8H28Z"/></svg>';
+header.querySelector('strong').insertAdjacentHTML('afterbegin',mark);
+header.insertAdjacentHTML('afterbegin','<button id="menu" aria-label="功能菜单" aria-controls="primary" aria-expanded="false">'+icon('menu')+'</button>');
+header.querySelector('small').innerHTML=icon('pad')+'TL3228X';
+header.insertBefore($('demo'),$('connect'));
+const state=$('syncState');
+const title=document.createElement('div');title.id='heading';
+title.append(status,state);main.append(title);
+const quick=document.createElement('button');
+quick.id='quickSave';
+quick.onclick=()=>$(device?'commit':'exp').click();
+title.append(quick);
+function syncQuickSave(){
+ const changed=state.dataset.state;
+ quick.hidden=!device&&document.body.dataset.page==='0';
+ quick.disabled=!!device&&($('commit').disabled||changed==='ok');
+ const upload='M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5';
+ const save='M5 3h11l5 5v13H3V3h2M7 3v6h9V3M7 21v-8h10v8';
+ const label=!device?'导出配置':changed==='error'?'重试保存':changed==='ok'?'已保存':'立即保存';
+ quick.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="1.7"><path d="'+(device?save:upload)+'"/></svg><span>'+label+'</span>';
+ quick.ariaLabel=label;quick.title=label;state.title=state.textContent
+}
+new MutationObserver(syncQuickSave).observe(state,{childList:true});
+new MutationObserver(syncQuickSave).observe($('commit'),{attributes:true,attributeFilter:['disabled']});
+const rail=document.createElement('div');rail.id='profilesRail';
+rail.innerHTML='<button type="button" id="profileSwitch" aria-haspopup="true" aria-expanded="false" aria-controls="banks">'+icon('layers')+'<span></span>'+icon('down')+'</button><button type="button" id="profileEdit" title="编辑配置名称和外观" aria-label="编辑配置名称和外观">'+icon('edit')+'</button>';
+title.append(rail);rail.append(bank);bank.hidden=true;
+const profileSwitch=$('profileSwitch');
+function showBanks(open){
+ bank.hidden=!open;profileSwitch.setAttribute('aria-expanded',open)
+}
+profileSwitch.onclick=()=>showBanks(bank.hidden);
+bank.addEventListener('click',()=>{showBanks(false);profileSwitch.focus()});
+document.addEventListener('pointerdown',e=>{if(!rail.contains(e.target))showBanks(false)});
+rail.addEventListener('focusout',e=>{if(!rail.contains(e.relatedTarget))showBanks(false)});
+function reflectBank(){
+ const selected=bank.querySelector('.active');
+ if(!selected)return;
+ const target=profileSwitch.querySelector('span');
+ target.textContent=selected.querySelector('span').textContent;
+ profileSwitch.title='切换配置 · '+target.textContent;
+ profileSwitch.firstChild.replaceWith(selected.querySelector('svg').cloneNode(true));
+ profileSwitch.style.setProperty('--accent',selected.style.getPropertyValue('--accent'))
+}
+new MutationObserver(reflectBank).observe(bank,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
 top.hidden=true;
-const rail=document.createElement('aside');rail.id='profilesRail';
-rail.innerHTML='<div><b>我的配置</b><button type="button" id="profileEdit" title="编辑当前配置外观" aria-label="编辑当前配置外观">'+icon('edit')+'</button></div>';
-bank.before(rail);rail.append(bank);
-stage.querySelector('.caption').innerHTML=icon('cube')+'<b>手柄预览</b><span id="modelHint">点击部件调节</span>';
-stage.querySelector('small').textContent='拖动旋转　·　滚轮缩放';
+const sidebar=document.createElement('aside');sidebar.id='sidebar';
+main.prepend(sidebar);sidebar.append(nav);
+sidebar.insertAdjacentHTML('beforeend','<div id="support"><button id="help">'+icon('help')+'使用指南</button><small>V0.01</small></div>');
+const guide=document.createElement('dialog');guide.id='helpDialog';
+guide.innerHTML='<div class="row"><h2>使用指南</h2><button class="push" aria-label="关闭">'+icon('close')+'</button></div><h3>离线调试</h3><p>点击「启动模拟」查看双手柄输入。切换顶部配置即可分别编辑四套方案，应用前在「配置管理」导出 JSON 备份。</p><h3>连接手柄</h3>';
+const instructions=panel.querySelector(':scope > details');
+for(const el of instructions.querySelectorAll('p,a'))guide.append(el.cloneNode(true));
+document.body.append(guide);
+guide.querySelector('button').onclick=()=>guide.close();
+$('help').onclick=()=>{menu(false);guide.showModal()};
+sidebar.insertAdjacentHTML('beforebegin','<div id="menuShade" hidden></div>');
+matchMedia('(max-width:900px)').addEventListener('change',()=>menu(false));
+function menu(open){
+ document.body.classList.toggle('menuOpen',open);
+ $('menuShade').hidden=!open;
+ $('menu').setAttribute('aria-expanded',open);
+ $('menu').innerHTML=icon(open?'close':'menu');
+}
+$('menu').onclick=()=>menu(!document.body.classList.contains('menuOpen'));
+document.addEventListener('click',e=>{
+ if(!sidebar.contains(e.target)&&!$('menu').contains(e.target)&&document.body.classList.contains('menuOpen'))menu(false)
+});
+function expanded(v){
+ stage.classList.toggle('expanded',v);$('expand').innerHTML=icon(v?'close':'expand');
+ $('expand').title=$('expand').ariaLabel=v?'退出放大':'放大预览'
+}
+$('expand').onclick=()=>expanded(!stage.classList.contains('expanded'));
+expanded(false);
+$('resetView').innerHTML=icon('rotate');
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(!bank.hidden){showBanks(false);profileSwitch.focus()}
+ if(stage.classList.contains('expanded'))expanded(false);
+ if(document.body.classList.contains('menuOpen'))menu(false)
+});
+const msg=$('msg');
+document.body.append(msg);
+let toast;
+function announce(){
+ clearTimeout(toast);msg.hidden=false;
+ toast=setTimeout(()=>msg.hidden=true,msg.classList.contains('error')?8000:4600)
+}
+msg.hidden=true;msg.onclick=()=>msg.hidden=true;
+new MutationObserver(announce).observe(msg,{childList:true});
+new MutationObserver(()=>{
+ document.body.dataset.link=device?'connected':sim?'demo':'offline'
+}).observe($('mode'),{childList:true});
 const symbols=['pad','aim','bolt','layers','stick','gyro'];
-const colors=['#087e74','#2364cd','#7355bc','#b45528','#b53f73','#31556e'];
+const colors=['#bafd44','#70bdff','#c6a1ff','#ffac5a','#ff849e','#60eddc'];
 const profileKey='onepad.ui.appearance.v1';
 let stored;
 try{stored=JSON.parse(localStorage.getItem(profileKey))}catch{}
@@ -71,7 +170,7 @@ for(const [j,items] of [symbols,colors].entries())items.forEach((v,k)=>{
 $('profileEdit').onclick=()=>{
  const i=$('bank').selectedIndex,v=styles[i];dialog.dataset.index=i;
  $('profileName').value=v.name;form.elements.symbol.value=v.symbol;form.elements.color.value=v.color;
- dialog.showModal();$('profileName').select()
+ showBanks(false);dialog.showModal();$('profileName').select()
 };
 form.querySelector('button').onclick=()=>dialog.close();
 form.onsubmit=e=>{
@@ -80,7 +179,7 @@ form.onsubmit=e=>{
  paintProfiles();dialog.close();
  try{localStorage.setItem(profileKey,JSON.stringify(styles))}catch{notice('浏览器存储不可用，配置外观仅本次生效。',true)}
 };
-const names=['监控','按键','摇杆','扳机','陀螺仪','电源','管理','灯光','回报率','烧录','触摸','轮盘'];
+const names=['设备总览','按键映射','摇杆调校','扳机校准','陀螺仪','电源管理','配置管理','灯光设置','回报率','固件烧录','触摸设置','快捷轮盘'];
 window.sampleOptions=(parent,gyro)=>{
  if(device&&!window.sampleCap)return;
  const row=document.createElement('label'),sel=document.createElement('select');
@@ -108,7 +207,7 @@ window.refreshLights=()=>{
   else{el.type='range';el.min=min;el.max=max}
   el.value=p[k];row.append(el,out);extra.append(row);
   const paint=()=>{out.value=format?format(p[k]):'';if($('swatch'))$('swatch').style.background='rgb('+p.slice(1,4).join(',')+')'};
-  el.oninput=()=>{p[k]=+el.value;paint();window.syncEdit()};paint()
+  el.oninput=()=>{p[k]=+el.value;paint();window.syncEdit();window.renderDevice?.()};paint()
  }
  if(extra.dataset.page==='8'){
    const rates=['自动 · 跟随主循环','50 Hz','100 Hz','125 Hz','250 Hz','500 Hz','1,000 Hz','2,000 Hz','4,000 Hz','8,000 Hz · 125 μs'];
@@ -150,6 +249,14 @@ window.refreshLights=()=>{
      if(!device||window.fastCap)extra.insertAdjacentHTML('beforeend','<p class="muted">每 4 次原始扫描合成一个新输入。32 kHz 按钮同时设置当前配置的陀螺仪 ODR 和读取上限。接收器对左右同时设置。V1.12 双手每侧目标 1,000 包/秒，每包通常 8 点。队列丢弃包含积压时跳过的旧样本。USB 8 kHz 需高速模式。</p>');
      else extra.insertAdjacentHTML('beforeend','<p id="imuHz">陀螺仪新数据 · 等待测量</p><p>旧版使用 8 kHz 输入扫描。升级 V0.97 后可分别检查每段速率。</p>');
    }else extra.insertAdjacentHTML('beforeend','<p>旧版可能重复上报，请升级 V0.95。</p>');
+   // Keep the two groups independent as diagnostics arrive from the device.
+   const readings=extra.querySelector('.opRates');
+   if(readings){
+     const summary=document.createElement('div'),diagnostics=document.createElement('div');
+     while(extra.firstChild!==readings)summary.append(extra.firstChild);
+     diagnostics.append(...extra.children);
+     extra.append(summary,diagnostics)
+   }
  }else{
    field(0,'灯效',['协议指示','自定义常亮','自定义呼吸','关闭']);
    extra.insertAdjacentHTML('beforeend','<div id="swatch" style="height:34px;border-radius:10px;margin:14px 0"></div>');
@@ -188,13 +295,20 @@ window.refreshPower=()=>{
 
 };
 function update(i){
+ document.body.dataset.page=i;syncQuickSave();
+ if(matchMedia('(max-width:760px)').matches)window.scrollTo(0,0);
+ if(document.body.classList.contains('menuOpen'))menu(false);
+ expanded(false);
  powerBox.hidden=i!==5;if(i===5){$('advanced').hidden=true;window.refreshPower()}
  panel.scrollTop=0;
+ if(lastPage!==i){
+   $('editor').scrollTop=0;
+   $('bindings').scrollTop=0;
+ }
  window.showSensors?.(i);
- status.textContent=['实时监控','按键映射','摇杆调校','扳机校准','陀螺仪','电源管理','设备与配置备份','灯光指示','回报率','固件烧录','触摸设置','快捷轮盘'][i];
- bank.hidden=false;
+ status.textContent=names[i];
  if(i>=7&&i<=9){
-   for(const el of panel.children)if(el!==status&&el!==$('msg'))el.hidden=true;
+   for(const el of panel.children)el.hidden=true;
    extra.hidden=false;
    extra.dataset.page=i;if(i===9)window.flashPanel(extra);else window.refreshLights();
  }else extra.hidden=true;
@@ -211,6 +325,11 @@ function cancelEntrances(){
 reducedMotion.addEventListener('change',cancelEntrances);
 function animatePage(i){
  const previous=lastPage;
+ if(previous!==undefined&&previous!==i&&!reducedMotion.matches&&nav.clientHeight){
+   const current=nav.children[i],offset=nav.children[previous].offsetTop-current.offsetTop;
+   current.animate([{transform:'translateY('+offset+'px)'},{transform:'translateY(0)'}],
+    {duration:280,easing:'cubic-bezier(.2,.75,.25,1)',pseudoElement:'::after'});
+ }
  lastPage=i;
  if(previous===i)return;
  animatePanel(+nav.children[i].style.order - +nav.children[previous]?.style.order)
@@ -222,8 +341,8 @@ function animatePanel(delta){
  // Follow the visual order of tabs, which differs from DOM order.
  const direction=Math.sign(delta);
  const axis=narrowPanel.matches?'X':'Y';
- for(const el of panel.children){
-   if(el.hidden||el.id==='msg')continue;
+ for(const el of [status,...panel.children]){
+   if(el.hidden)continue;
    const title=el===status;
    entrances.push(el.animate([
      {opacity:.35,transform:'translate'+axis+'('+direction*(title?5:10)+'px)'},
@@ -232,8 +351,10 @@ function animatePanel(delta){
  }
 }
 [...nav.children].forEach((b,i)=>{
- b.innerHTML=icon(['monitor','keys','stick','trigger','gyro','power','settings','light','rate','chip','touch','wheel'][i])+names[i];b.style.order=[9,2,1,5,6,10,11,7,8,12,3,4][i];
- const prev=b.onclick;b.onclick=()=>{prev?.();update(i)}
+ b.innerHTML=icon(['home','keys','stick','trigger','gyro','power','settings','light','rate','chip','touch','wheel'][i])+names[i];b.style.order=[1,2,3,4,5,10,11,8,9,12,6,7][i];
+ const prev=b.onclick;b.onclick=()=>{
+   prev?.();update(i)
+ }
 });
 nav.onkeydown=e=>{
  const list=[...nav.children].sort((a,b)=>a.style.order-b.style.order);
@@ -249,7 +370,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  const calibration=document.createElement('details');
  calibration.id='calibrationTools';calibration.innerHTML='<summary>校准工具</summary>';
- const row=$('beginCal').parentElement;row.before(calibration);
+ const row=$('beginCal').parentElement;
+ calibration.hidden=row.hidden;row.hidden=false;row.before(calibration);
  calibration.append(row,$('guide'),$('calStatus'));
  new MutationObserver(()=>{if($('beginCal').disabled&&window.calSteps?.[side])calibration.open=true})
   .observe($('beginCal'),{attributes:true,attributeFilter:['disabled']});
@@ -274,119 +396,57 @@ document.addEventListener('DOMContentLoaded',()=>{
    }
  }
 });
-nav.children[2].click();
-const box=$('model'),T=window.THREE;
-let renderer;
-try{renderer=new T.WebGLRenderer({antialias:true,alpha:true})}catch{box.textContent='3D 预览需要 WebGL，请开启浏览器硬件加速。';return}
-renderer.setPixelRatio(Math.min(2,devicePixelRatio));box.append(renderer.domElement);
-const scene=new T.Scene(),camera=new T.PerspectiveCamera(33,1,.1,100),rig=new T.Group();
-scene.add(rig,new T.HemisphereLight(0xffffff,0x9eacc4,1.85));
-for(const [x,y,z,intensity] of [[-4,6,5,2.4],[5,1,-3,2]]){
- const l=new T.DirectionalLight(0xffffff,intensity);l.position.set(x,y,z);scene.add(l)
-}
-function mesh(parent,geo,color,x,y,z){
- const m=new T.Mesh(geo,new T.MeshStandardMaterial({color,roughness:.52}));parent.add(m);m.position.set(x,y,z);return m
-}
-function disk(p,x,y,z,r,h,color){
- const m=mesh(p,new T.CylinderGeometry(r,r,h,48),color,x,y,z);m.rotation.x=Math.PI/2;return m
-}
-function label(p,x,y,z,str,size){
- const c=document.createElement('canvas');c.width=c.height=128;
- const ctx=c.getContext('2d');ctx.font='bold 78px Arial';ctx.textAlign='center';ctx.fillStyle='white';ctx.fillText(str,64,91);
- const m=new T.Mesh(new T.PlaneGeometry(size,size),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true}));p.add(m);m.position.set(x,y,z)
-}
-const pads=[],ink=0x182332;
-for(let i=0;i<2;i++){
- const p=new T.Group(),sign=i?1:-1;rig.add(p);p.position.x=sign*1.54;p.rotation.z=-sign*.12;
- const shape=new T.Shape();shape.moveTo(-.85,1.60);shape.bezierCurveTo(-.85,2.64,.85,2.64,.85,1.60);shape.lineTo(.78,-1.56);shape.bezierCurveTo(.74,-2.65,-.74,-2.65,-.78,-1.56);shape.closePath();
- for(const [z,d,col] of [[-.47,.35,0x293748],[-.05,.34,0xe0e7f0]]){
- mesh(p,new T.ExtrudeGeometry(shape,{depth:d,bevelSegments:10,bevelThickness:.16,bevelSize:.14,curveSegments:32}),col,0,0,z)
- }
- const y=i?-.73:1.02,ky=i?1.02:-.73;
- disk(p,0,y,.48,.61,.08,ink);disk(p,0,y,.525,.53,.04,0x22c6ac);
- const stick=new T.Group();p.add(stick);
- disk(stick,0,0,.61,.34,.22,ink);const cap=disk(stick,0,0,.77,.46,.16,0x283445);disk(stick,0,0,.86,.37,.025,0x111a27);
- const keys=[cap];
- for(const [k,[x,dy]] of (i?[[0,-.44],[.44,0],[-.44,0],[0,.44]]:[[0,.44],[0,-.44],[-.44,0],[.44,0]]).entries()){
- disk(p,x,ky+dy,.47,.225,.065,0x798696);
- keys.push(disk(p,x,ky+dy,.55,.204,.14,ink));label(p,x,ky+dy,.625,(i?'ABXY':'↑↓←→')[k],.36)
- }
- const shoulder=disk(p,0,2.28,.03,.62,.42,ink);shoulder.scale.z=.45;keys.push(shoulder);
- for(const [k,x] of [-.29,.29].entries()){
- keys[7+k]=disk(p,x,-1.73,.48,.135,.11,ink);label(p,x,-1.73,.54,k?'+':'−',.25);
- const back=disk(p,x,-.45,-.67,.21,.14,ink);back.scale.z=3;keys[k?9:6]=back
- }
- const led=disk(p,0,.16,.47,.055,.06,0x18bba2);led.scale.x=4;
- const trigger=disk(p,0,1.76,-.68,.56,.36,ink);keys[13]=trigger;
- keys.forEach((m,k)=>m.userData.hit={i,k});
- stick.children.forEach(m=>m.userData.hit={i,k:0});
- led.userData.hit={i,k:14};
- pads.push({stick,y,keys,led})
-}
-let x=-.22,y=-.31,zoom=1,drag,hover,turn;
-const ray=new T.Raycaster();
-function pick(e){
- const r=box.getBoundingClientRect();
- ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera);
- return ray.intersectObject(rig,true).find(h=>!h.object.material.transparent)?.object.userData.hit
-}
-function highlight(hit){
- if(hover===hit)return;
- hover=hit;last='';box.style.cursor=hit?'pointer':'';
- const labels=['摇杆','↑','↓','←','→','肩键','背键','−','+','背键','','','','扳机','灯光'];
- $('modelHint').textContent=hit?(hit.i?'右手柄 · ':'左手柄 · ')+(hit.i&&hit.k>=1&&hit.k<=4?'ABXY'[hit.k-1]:labels[hit.k]):'点击部件调节'
-}
+nav.children[0].click();
+const box=$('model');
 function inspect(hit){
- const {i,k}=hit;
+ const {i,k,binding}=hit;
  if(k===14){nav.children[7].click();return}
- if(role&&role!==i+1){$('modelHint').textContent='当前仅连接'+(role===1?'左':'右')+'手柄';return}
+ if(role&&role!==i+1){notice('当前仅连接'+(role===1?'左':'右')+'手柄',true);return}
  $(i?'right':'left').click();
- nav.children[k===0?2:k===13?3:1].click();
- if(k===0||k===13)return;
+ nav.children[binding?1:k===0?2:k===13?3:1].click();
+ if(!binding&&(k===0||k===13))return;
  const matrix=$('matrix');matrix.closest('details').open=true;
- const row=matrix.children[k];if(!row)return;
- row.scrollIntoView({block:'center',behavior:reducedMotion.matches?'instant':'smooth'});
- row.querySelector('.keyPick,select:not([hidden])')?.focus({preventScroll:true});
+ const row=matrix.querySelector('[data-button="'+k+'"]');if(!row)return;
+ row.classList.add('selected');
+ requestAnimationFrame(()=>{
+   const rect=row.getBoundingClientRect(),view=$('bindings').getBoundingClientRect();
+   if(rect.bottom>Math.min(view.bottom,innerHeight)||rect.top<view.top||narrowPanel.matches)
+     row.scrollIntoView({block:'center',behavior:reducedMotion.matches?'instant':'smooth'});
+   row.querySelector('.keyPick,select:not([hidden])')?.focus({preventScroll:true});
+   setTimeout(()=>row.classList.remove('selected'),1700)
+ });
 }
-box.onpointerdown=e=>{turn=null;drag=[e.clientX,e.clientY,x,y];box.setPointerCapture(e.pointerId)};
-box.onpointermove=e=>{
- if(!drag){highlight(pick(e));return}
- const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
- if(!drag[4]&&Math.hypot(dx,dy)<5)return;
- drag[4]=true;highlight(null);y=drag[3]+dx*.01;x=drag[2]+dy*.01
-};
-box.onpointerup=e=>{const hit=drag&&!drag[4]&&pick(e);drag=null;if(hit)inspect(hit)};
-box.onpointercancel=()=>drag=null;box.onpointerleave=()=>highlight(null);
-box.onwheel=e=>{e.preventDefault();turn=null;zoom=Math.max(.6,Math.min(2,zoom-e.deltaY*.001))};
-[...$('views').children].forEach((b,i)=>b.onclick=()=>{
- const d=[0,Math.PI,-.31][i]-y;
- turn={t:performance.now(),x,y,z:zoom,dx:(i===2?-.22:0)-x,dy:Math.atan2(Math.sin(d),Math.cos(d))};
+// The live input readout also doubles as a shortcut to an individual binding.
+document.querySelectorAll('#cards .keys').forEach((keys,i)=>{
+ [...keys.children].forEach((key,k)=>{
+   if(!key.textContent)return;
+   key.dataset.hand=i;key.dataset.button=k;key.tabIndex=0;key.setAttribute('role','button');
+   key.title=(i?'右手柄':'左手柄')+' · '+key.textContent+' · 按键映射';
+   key.onclick=()=>inspect({i,k,binding:true});
+   key.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();key.click()}}
+ })
 });
-new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();last="";frame(true)}).observe(box);
-let last='';
-function frame(once){
- if(turn){
-   const t=reducedMotion.matches?1:Math.min(1,(performance.now()-turn.t)/340),f=t*t*(3-2*t);
-   x=turn.x+turn.dx*f;y=turn.y+turn.dy*f;zoom=turn.z+(1-turn.z)*f;if(t>=1)turn=null
- }
- const key=[x,y,zoom,box.clientWidth,box.clientHeight,usbActive,...window.opParams,...raw.flatMap(r=>[r.x,r.y,r.buttons,r.t])].join();
- if(key!==last){
- last=key;camera.position.z=Math.max(11,11/camera.aspect)/zoom;rig.rotation.set(x,y,0,'YXZ');
- pads.forEach(({stick,y,keys,led},i)=>{
- const r=corrected(raw[i],i);stick.position.set((r.x-128)/680,y-(r.y-128)/680,0);
- keys.forEach((m,k)=>m.material.emissive.setHex((r.buttons>>k)&1?0x00bf94:hover?.i===i&&hover.k===k?0x087e74:0));
- stick.children[2].material.emissive.setHex(hover?.i===i&&hover.k===0?0x07665d:0);
- const p=window.opParams;
- led.material.color.setHex(0x192532);
- led.material.emissive.setHex(p[0]===3?0:p[0]?(p[1]<<16|p[2]<<8|p[3]):[0xffce32,0x1ad989,0x2376ff][usbActive]||0x009580);
- led.material.emissiveIntensity=p[4]/100
- });renderer.render(scene,camera)
- }
- if(once!==true)requestAnimationFrame(frame)
+for(const [id,label,i,k] of [['ls','左摇杆',0,0],['dpad','方向键',0,1],['abxy','动作键',1,1],['rs','右摇杆',1,0]]){
+ const btn=document.createElement('button');
+ btn.dataset.hand=i;btn.dataset.button=k;btn.className='target '+id;btn.innerHTML='<span>'+label+icon('right')+'</span><i></i>';
+ btn.onclick=()=>inspect({i,k});box.append(btn);
 }
-frame()
+$('modelHint').insertAdjacentHTML('beforebegin',icon('mouse'));
+const start=()=>{
+ try{
+   const canvas=document.createElement('canvas');
+   const context=canvas.getContext('webgl2',{alpha:true,antialias:true});
+   if(!context)throw Error('WebGL2 disabled');
+   mountDevice(box,inspect,reducedMotion,canvas,context)
+ }
+ catch(err){
+   console.warn('3D preview unavailable',err);box.classList.add('static');
+   $('modelHint').textContent='静态预览';
+   for(const el of [...$('views').children,$('resetView')])el.disabled=true;
+ }
+};
+start();
 })();
-
 
 ;(()=>{
  let prevPackets=null,prev=null,prevDiag=null,reading=false,history=[];
@@ -650,4 +710,19 @@ frame()
    }
    if(modal.open&&!source.isConnected)modal.close()
  }).observe(document.getElementById('panel'),{childList:true,subtree:true})
+})();
+
+// Custom tracks reflect programmatic changes as well as pointer input.
+;(()=>{
+ const paint=el=>{
+   const {min,max,value}=el;
+   el.style.setProperty('--pct',100*(value-min)/(max-min)+'%')
+ };
+ const refresh=()=>document.querySelectorAll('input[type=range]').forEach(paint);
+ document.addEventListener('input',e=>{if(e.target.type==='range')refresh()});
+ const observer=new MutationObserver(records=>{
+   if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.type==='range'||n.querySelector('input[type=range]')))))refresh()
+ });
+ observer.observe($('panel'),{subtree:true,childList:true});
+ refresh()
 })();
