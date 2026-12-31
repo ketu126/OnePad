@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OnePad · TL3228X 开发板接线</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#132f39;font:15px/1.62 'Microsoft YaHei',sans-serif}main{width:min(1080px,94vw);margin:0 auto;padding:36px 0 60px}
+header,nav,.chart,.pins,.row{display:flex;align-items:center;gap:10px}
+header,.chart,.row{justify-content:space-between}small{font-size:12px;letter-spacing:1px;font-weight:bold;color:#117368}
+h1{font-size:clamp(24px,4vw,35px);letter-spacing:-1px;margin:4px 0}h2{font-size:18px;margin:0 0 9px}p{margin:4px 0 12px}
+section{background:white;padding:22px;margin:18px 0;border:1px solid #d8e2e5;border-radius:13px}
+nav{flex-wrap:wrap;margin-top:18px}button{font:inherit;background:#fff;border:1px solid #c1d4d6;color:inherit;border-radius:8px;padding:7px 18px;cursor:pointer}
+button[aria-pressed=true]{background:#075f59;color:white;border-color:#075f59}#file{margin-left:auto;font:600 14px Consolas,monospace}
+.chart{align-items:flex-start;gap:36px}.chart>div{flex:1}.chart>aside{flex:.85}
+.row{font:13px/1.8 Consolas,'Microsoft YaHei',monospace;gap:6px}
+.pins{width:50%;justify-content:flex-end;gap:7px}.pins+.pins{flex-direction:row-reverse}
+i{display:inline-block;min-width:29px;text-align:center;font-style:normal;background:#e9edef;color:#8b969b;border-radius:4px}
+.used i{background:#116d65;color:#fff}.used b{color:#0b6b65}b{font-weight:600}
+article{background:#f0f6f6;padding:14px;border-radius:9px;margin:12px 0 0;font-size:14px}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:14px;white-space:nowrap}td,th{padding:7px 10px;border-bottom:1px solid #dce7e9}th{background:#edf4f4}td:nth-child(3),td:nth-child(4){font:600 15px Consolas,monospace;color:#076b62}tr:hover{background:#eff9f6}.wide{overflow:auto}
+@media(max-width:880px){.chart{display:block}.chart>div{max-width:460px;margin:18px auto}.chart>aside{margin-top:20px}section{padding:12px}.row{font-size:12px}.used span{font-size:11px}main{padding-top:14px}#file{width:100%}}
+@media print{@page{size:A4 portrait;margin:10mm}body{background:white;font-size:10pt;print-color-adjust:exact}main{width:100%;padding:0}button{display:none}section{border:none;padding:0}#file{margin:0}.chart{display:flex;gap:15px}.row{font-size:10px}.chart>div{margin:0}article{font-size:11px}.wide{overflow:visible}table{font-size:10pt}td,th{padding:3px 6px;line-height:1.5}#detail{break-before:page}tr{break-inside:avoid}}
+</style>
+<main>
+<header><div><small>ONEPAD　/　V0.01 TL　　EVT 01</small><h1>TL3228X 开发板接线</h1></div><button onclick="print()">打印</button></header>
+<p>适用 TL3228XEVK96D · C1T371A20 V1.4。按原理图排列，偶数在左、奇数在右，装配时以板上 1 脚标记为准。灰色孔位未分配给当前角色，需保留的跳帽见下方。</p>
+<nav id="nav"><button>左手柄</button><button>右手柄</button><button>接收器</button><span id="file"></span></nav>
+<section class="chart"><div><h2>J7　·　2 × 25</h2><div id="j7"></div></div>
+<div><h2>J8　·　2 × 15</h2><div id="j8"></div>
+<article><b>三板共用</b><br>J6 连接电脑，使用 USB0 高速数据口。J12 接 BEVK 调试模块，按开发板手册图 2-6 配置。SW15 向右，SW13 向下，绿灯对应 SWS。</article>
+<article><b>板载指示灯</b><br>J7 短接 5–6、11–12、7–8，分别驱动红、绿、蓝。白灯不用。若另接共阴 RGB，移除这三组跳帽，每色串联 1 kΩ。</article></div>
+<aside><h2>接线顺序</h2><b>01　断电检查</b>
+<p>以开发板手册第 2.1 节选一条 3.3 V 供电路径。用 BEVK 供电时核对 J13 的 BL_3V3 与 TL_VBAT。不要并联电源。切勿把 5 V 或电芯直连信号脚。</p>
+<b>02　配对键与指示灯</b><p>PF7 接常开按键，另一端接地。接收器接到这里即可。保留 PA7 调试、PD4 至 PD7 和 PI0 至 PI5 的原有连接。</p>
+<div id="hands"><b>03　手柄输入</b><p>按键各自接地，固件启用上拉。外接面键前拔掉 J7 的 43–44、45–46、47–48、49–50 跳帽。轮上、轮下用两个独立触点。摇杆和扳机共地，输出范围 0 至 3.3 V。</p>
+<b>04　触摸与体感</b><p>断开 J8 前 8 脚上的音频跳帽。2 与 4 同网，6 与 8 同网。铜箔各接一根短线，互相隔离，不接电源或地。ICM-42688-P 采用 3.3 V 四线 SPI，INT 留空。</p></div>
+<b>最后检查</b><p>核对极性、短路和接地，再分板供电。松开触摸片，摇杆居中，保持静止至少一秒。</p></aside></section>
+<section id="detail"><h2 id="title"></h2><div class="wide"><table>
+<thead><tr><th>类别</th><th>功能</th><th>连接器</th><th>GPIO</th><th>U2 脚号</th><th>网络</th><th>接法</th></tr></thead><tbody></tbody></table></div>
+<article>J6 使用原板布线。手册表 2-8 的 PA3 / PA4 标注与原理图不一致，此表按 V1.4 原理图、硬件设计指南及 SDK 的 USB0 定义。请勿飞线连接 USB 差分对。此清单只用于开发板样机。</article></section>
+</main>
+<script>
+const rows=[["按键", "FACE_1", "PG0", "86", "J7-50", "上", "A", "", "常开对地"], ["按键", "FACE_2", "PG1", "87", "J7-48", "下", "B", "", "常开对地"], ["按键", "FACE_3", "PG2", "88", "J7-46", "左", "X", "", "常开对地"], ["按键", "FACE_4", "PG3", "89", "J7-44", "右", "Y", "", "常开对地"], ["按键", "BUMPER", "PG4", "90", "J7-42", "L1", "R1", "", "常开对地"], ["按键", "TRIG_SW", "PG5", "91", "J7-41", "L2 数字", "R2 数字", "", "独立开关对地"], ["按键", "STICK_SW", "PG6", "92", "J7-40", "L3", "R3", "", "摇杆按下对地"], ["按键", "OPTION", "PG7", "93", "J7-39", "View", "Menu", "", "常开对地"], ["按键", "BACK_4", "PF2", "80", "J8-26", "L4", "R4", "", "背键对地"], ["按键", "BACK_5", "PF3", "81", "J8-25", "L5", "R5", "", "背键对地"], ["按键", "WHEEL_UP", "PF4", "82", "J8-28", "轮上", "轮上", "", "独立触点对地"], ["按键", "WHEEL_DOWN", "PF5", "83", "J8-27", "轮下", "轮下", "", "独立触点对地"], ["按键", "SYSTEM", "PF6", "84", "J8-30", "Home", "Share", "", "常开对地"], ["按键", "PAIR", "PF7", "85", "J8-29", "配对", "配对", "配对", "常开对地"], ["模拟", "STICK_X", "PB4", "52", "J7-04", "LX", "RX", "", "摇杆 X 滑动端"], ["模拟", "STICK_Y", "PB5", "53", "J7-03", "LY", "RY", "", "摇杆 Y 滑动端"], ["模拟", "TRIG_A", "PB6", "54", "J7-02", "LT", "RT", "", "模拟扳机输出"], ["触摸", "CTB0", "PC0", "60", "J8-02", "T1", "T1", "", "绝缘电极 1"], ["触摸", "CTB1", "PC1", "61", "J8-06", "T2", "T2", "", "绝缘电极 2"], ["体感", "IMU_CS", "PE0", "21", "J7-30", "CS", "CS", "", "接 nCS 并用 10 kΩ 上拉"], ["体感", "IMU_SCK", "PE1", "22", "J7-29", "SCK", "SCK", "", "接 SCLK"], ["体感", "IMU_MOSI", "PE2", "23", "J7-28", "MOSI", "MOSI", "", "接 SDI / SDA"], ["体感", "IMU_MISO", "PE3", "24", "J7-27", "MISO", "MISO", "", "接 SDO / AD0"], ["指示", "LED_R", "PC7", "42", "J7-06", "红", "红", "红", "J7 的 5 与 6 短接"], ["指示", "LED_G", "PC4", "64", "J7-12", "绿", "绿", "绿", "J7 的 11 与 12 短接"], ["指示", "LED_B", "PC6", "41", "J7-08", "蓝", "蓝", "蓝", "J7 的 7 与 8 短接"], ["USB", "USB0_DM", "PA3", "33", "J6", "D−", "D−", "D−", "板上高速 USB 走线"], ["USB", "USB0_DP", "PA4", "34", "J6", "D＋", "D＋", "D＋", "板上高速 USB 走线"], ["调试", "SWS", "PA7", "37", "J3-09", "SWS", "SWS", "SWS", "优先使用 J12 板载 BEVK"]], el=id=>document.getElementById(id), tabs=[...document.querySelectorAll('nav button')];
+function show(i){
+ const visible=rows.filter(r=>r[i+5]), label=tabs[i].textContent;
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ el('hands').hidden=i===2;
+ const name=['PadLeft','PadRight','PadUSB'][i]+'.bin';
+ el('file').textContent=name;
+ el('title').textContent=label+' · '+name+'　/　'+visible.length+' 路信号';
+ document.querySelector('tbody').innerHTML=visible.map(r=>'<tr>'+[0,i+5,4,2,3,1,8].map(k=>'<td>'+r[k]+'</td>').join('')+'</tr>').join('');
+ for(const [j,n] of [[7,50],[8,30]]){
+  function pin(k){
+   const no=String(k).padStart(2,'0'), r=visible.find(r=>r[4]==='J'+j+'-'+no);
+   return '<div class="pins '+(r?'used':'')+'">'+(r?'<span>'+r[i+5]+'</span><b>'+r[2]+'</b>':'')+'<i>'+no+'</i></div>'
+  }
+  let html='';
+  for(let k=2;k<=n;k+=2)html+='<div class="row">'+pin(k)+pin(k-1)+'</div>';
+  el('j'+j).innerHTML=html;
+ }
+}
+tabs.forEach((b,i)=>b.onclick=()=>show(i));show(0)
+</script></html>

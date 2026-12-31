@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OnePad（OP）· TL3228X 双手柄控制台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#192436;font:14px/1.55 "Microsoft Yahei",sans-serif}header{background:#142238;color:white}header>div,main{max-width:1190px;margin:auto;padding:20px 28px}header>div,.row,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}strong{font:750 23px Arial;letter-spacing:-1px}strong i{color:#60e3ca;font-style:normal}small,.muted{color:#69778b;font-size:12px}header small{color:#b0c3db}.push{margin-left:auto}button,select,input{font:inherit;accent-color:#2266de}button,select{border:1px solid #d9e1ec;background:white;padding:9px 14px;border-radius:9px;color:inherit;cursor:pointer}button:hover{filter:brightness(.96)}button:disabled{opacity:.45;cursor:default}.primary,.active{background:#215eda;border-color:#215eda;color:white}#connect{background:#65e3cd;border:none;color:#10263a;font-weight:bold}h1{margin:0;font-size:24px}h2{font-size:17px;margin:0}main{display:grid;gap:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}article,section,footer{background:white;border:1px solid #e0e6ee;border-radius:16px;padding:20px;box-shadow:0 3px 8px #19345304}article{--c:#2865de}article+article{--c:#008777}.badge{border-radius:8px;color:var(--c);background:#eef4fa;padding:4px 10px;font-weight:bold}.scope{width:142px;aspect-ratio:1;flex:none;position:relative;border-radius:50%;border:1px solid #cfdaea;background:linear-gradient(90deg,transparent 49.6%,#c5d2e5 50%,transparent 50.8%),linear-gradient(0deg,transparent 49.6%,#c5d2e5 50%,transparent 50.8%),repeating-radial-gradient(circle,#f7faff 0 16px,#dae4ef 17px,#f7faff 18px)}.scope b{position:absolute;background:var(--c);width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 6px #779acc29}.scope em{position:absolute;background:#64769118;border-radius:100%;left:50%;top:50%;transform:translate(-50%,-50%)}.stats{flex:1;min-width:155px}.line{justify-content:space-between;margin:8px 0}.row.monitor{margin:18px 0;gap:25px}output,code{font:600 14px Consolas,monospace;color:var(--c,#225ab5)}progress{width:100%;height:10px;accent-color:var(--c)}.keys{display:flex;gap:5px}.keys span{flex:1;text-align:center;font-size:12px;background:#f0f3f8;color:#65758d;border-radius:6px;padding:7px 0}.keys .on{background:var(--c);color:white}nav{border-bottom:1px solid #e1e6ee;padding-bottom:15px;margin-bottom:18px}nav button{border:0;padding:9px 13px}label.line{padding:8px 0}input[type=range]{width:50%}label output{width:53px;text-align:right}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px;margin:16px 0}.fields select{min-width:130px}#msg{padding:11px 15px;background:#e6effe;border-radius:9px;color:#244c8a}#msg.error{background:#ffebec;color:#a12936}footer{padding:14px 18px}a{color:#215eda}details{font-size:13px;color:#52617a}summary{cursor:pointer}.imu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.imu div{background:#f5f8fd;padding:13px;border-radius:8px}.imu output{display:block;margin-top:6px}#mode{font-size:13px}button:focus-visible{outline:3px solid #75bffa}@media(max-width:800px){.grid,.fields{grid-template-columns:1fr}main,header>div{padding:14px}article,section{padding:14px}.scope{width:112px}.row.monitor{gap:14px}header small{display:none}nav{gap:3px}nav button{padding:8px}input[type=range]{width:42%}}
+#matrix{max-height:420px;overflow:auto;margin:12px 0}#matrix label{display:grid;grid-template-columns:1fr repeat(3,1.3fr) 75px;gap:8px;align-items:center;padding:6px;border-bottom:1px solid #edf0f5;min-width:590px}
+#matrix select,#matrix input,#options input{width:100%;padding:6px;border-radius:6px;border:1px solid #d9e1ec}#options input{width:85px}hr{border:0;border-top:1px solid #dde4ef;margin:16px 0}#result{color:#215eda}#advanced{min-width:0}main{grid-template-columns:minmax(0,1fr)}
+[hidden],#tabs,.keys span:empty{display:none!important}
+.keys{display:grid;grid-template-columns:repeat(7,1fr)}
+#primary{margin:0;gap:4px;overflow:auto;flex-wrap:nowrap;padding:5px;background:white;border:1px solid #dee5f0;border-radius:14px}
+#primary button{white-space:nowrap;flex:1;padding:12px 15px;font-weight:600}
+#primary button.active{background:#142e54;box-shadow:inset 0 -3px #47dac1}
+#primary button:not(.active):hover,.switch button:hover{background:#e7effb;color:#124fa5}
+.switch{background:#edf2fa;border-radius:10px;display:flex;padding:4px;gap:3px}
+.switch button{background:transparent;color:#495d79;border:0;padding:7px 12px}
+.switch button.active{background:#fff;color:#1756c0;box-shadow:0 1px 4px #22395b20;font-weight:600}
+#matrix label{grid-template-columns:1.2fr repeat(3,1.3fr) 70px;font-size:13px}
+#matrix{max-height:52vh}#matrix label:hover{background:#eef6ff}
+#advanced>div:first-child{border-bottom:1px solid #e4e9ef;padding-bottom:14px;margin-bottom:14px}
+#options{margin:8px 0}#result{margin-bottom:0}
+#msg{font-size:13px}#topline{font-size:13px;color:#546581}
+#syncState{font-size:13px;padding:6px 12px;border-radius:16px;background:#e3edf8;color:#235180}#syncState[data-state=ok]{background:#ddf7ec;color:#12694b}#syncState[data-state=error]{background:#ffebe8;color:#a02f21}</style><link rel="stylesheet" href="layout.css?v=97"><body>
+<header><div><strong>One<i>Pad</i></strong><small>OP　/　TL3228X　/　V0.01　/　双无线手柄</small><span class="push" id="mode">○ 未连接</span><button id="connect">连接设备</button></div></header>
+<main><div class="row"><h1>手柄控制台</h1><button class="push" id="demo">启动模拟</button><span id="syncState" role="status">离线预览</span></div>
+<div id="msg" role="status">还没有主板？点击「启动模拟」预览输入。连接设备前请先导出草稿，连接后会读取板载配置。</div>
+<div id="cards" class="grid"></div>
+<section><nav id="tabs"></nav><div class="row"><button id="left" class="active">左手柄</button><button id="right">右手柄</button><span class="push muted" id="hint"></span></div><div id="editor"></div></section>
+<section id="advanced"><div class="row"><h2>板载配置</h2><small>V0.01　·　切换左侧配置即切换方案</small><button id="commit" class="primary">立即保存</button></div>
+<p class="muted">连接后自动读取，编辑后自动保存。左侧切换整套配置，当前配置内可分别设置左右手柄。高级映射优先，选择“沿用”时跟随基础映射设置。</p>
+<div class="row"><b>板载 USB 协议</b><select id="protocol" aria-label="输出协议"><option>通用 HID · 黄色</option><option>XInput · 绿色</option><option>DS4 · 蓝色</option></select><small><span id="usbLive">等待连接</span></small><small style="flex-basis:100%">选择协议后自动保存并切换。切换后设备会自动重新连接 USB，请重新授权网页。无线模式请配置接收器。也可快速短按 USB 所接板的 PF7 三次，按 HID → XInput → DS4 循环切换。若无法识别，按住 PF7 上电后立即松开，进入 HID 恢复模式。</small></div><div class="row" style="margin-top:12px"><select id="hand"></select><select id="bank"></select><select id="layer"></select><button id="duplicate">主层复制到 FN</button><button id="blankLayer">重置当前层</button></div>
+<div class="fields" id="options"></div><div id="touchOptions" hidden></div><div id="wheelOptions" hidden></div><details open><summary>按键与 GPIO　 /　 输出 1、2、3　 /　 连发 Hz（0 关闭）</summary><div id="matrix"></div></details>
+<hr><div class="row"><button id="calJoy">开始摇杆校准</button><button id="calGyro">开始陀螺仪校准</button><button id="cancelCal">取消校准</button><span id="step"></span></div>
+<p id="result" role="status">离线编辑可预览映射表。写入前请连接设备。本版适配 TL3228X 三板原型，可导入 V1.15 配置。</p></section>
+<footer><h3>当前配置备份</h3><p class="muted">包含按键、摇杆、扳机、体感和电源。协议、灯光、USB 回报率、位深、ODR 与硬件校准数据由设备共用。</p><div class="row"><select hidden id="profile" aria-label="本机方案"></select><button id="save">备份当前配置</button><button id="load">恢复当前备份</button><button id="exp">导出 JSON</button><button id="imp">导入</button><input hidden id="file" type="file" accept=".json"><button id="reset">恢复默认基础参数</button></div></footer>
+<details><summary>连接与使用说明 · V0.01 TL</summary><p>使用桌面 Chrome / Edge。手柄或接收器烧录对应的 OnePad V1.15 TL，连接 高速 USB 口，点击连接并授权。三种模式均由设备直接输出，面向 PC。连接会自动载入设备设置，覆盖离线草稿。直连调试请选 OnePad-KTL 或 OnePad-KTR，无线调试选 OnePad-KTU。修改、导入或恢复基础参数后均自动同步，待顶部显示已保存再断电。本机方案仅存当前浏览器，建议另存 JSON。</p><p>上方监视器显示原始按键与草稿处理后的轴值。模拟模式不会访问设备。体感为角速度叠加到同侧摇杆，未做姿态融合。2.4 GHz 空口调速、OTA 和震动暂未开放。</p><a href="wiring.html">查看接线清单</a></details></main>
+<script src="app.js?v=0.01"></script><script src="profiles.js?v=0.01"></script><script src="tabs.js?v=0.01"></script><script src="three.min.js"></script><script src="layout.js?v=0.01"></script><script src="sensors.js?v=0.01"></script><script src="flash.js?v=tl1"></script></body></html>
+
+
+
+
+
+
+
+
