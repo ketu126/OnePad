@@ -1,0 +1,17 @@
+PHY 4 Mbit/s
+riscv32-elf-gcc.gnu (2024-06-05_nds32le-elf-mculib-v5f-5955e9b13) 12.2.0
+lto-wrapper: warning: using serial compilation of 2 LTRANS jobs
+lto-wrapper: note: see the '-flto' option documentation for more information
+PadUSB boot header, length, IRQ symbols and linkage OK
+   text	   code	 rodata	   data	    bss	    dec	    hex	filename
+  53532	  52376	   1156	    327	  17840	  71699	  11813	PadUSB.elf
+lto-wrapper: warning: using serial compilation of 2 LTRANS jobs
+lto-wrapper: note: see the '-flto' option documentation for more information
+PadLeft boot header, length, IRQ symbols and linkage OK
+   text	   code	 rodata	   data	    bss	    dec	    hex	filename
+  64836	  63572	   1264	    613	  19320	  84769	  14b21	PadLeft.elf
+lto-wrapper: warning: using serial compilation of 2 LTRANS jobs
+lto-wrapper: note: see the '-flto' option documentation for more information
+PadRight boot header, length, IRQ symbols and linkage OK
+   text	   code	 rodata	   data	    bss	    dec	    hex	filename
+  65048	  63784	   1264	    613	  19320	  84981	  14bf5	PadRight.elf

@@ -1,0 +1,30 @@
+类别,网络,GPIO,U2脚号,排针,左手柄,右手柄,接收器,接法
+按键,FACE_1,PG0,86,J7-50,上,A,,常开对地
+按键,FACE_2,PG1,87,J7-48,下,B,,常开对地
+按键,FACE_3,PG2,88,J7-46,左,X,,常开对地
+按键,FACE_4,PG3,89,J7-44,右,Y,,常开对地
+按键,BUMPER,PG4,90,J7-42,L1,R1,,常开对地
+按键,TRIG_SW,PG5,91,J7-41,L2 数字,R2 数字,,独立开关对地
+按键,STICK_SW,PG6,92,J7-40,L3,R3,,摇杆按下对地
+按键,OPTION,PG7,93,J7-39,View,Menu,,常开对地
+按键,BACK_4,PF2,80,J8-26,L4,R4,,背键对地
+按键,BACK_5,PF3,81,J8-25,L5,R5,,背键对地
+按键,WHEEL_UP,PF4,82,J8-28,轮上,轮上,,独立触点对地
+按键,WHEEL_DOWN,PF5,83,J8-27,轮下,轮下,,独立触点对地
+按键,SYSTEM,PF6,84,J8-30,Home,Share,,常开对地
+按键,PAIR,PF7,85,J8-29,配对,配对,配对,常开对地
+模拟,STICK_X,PB4,52,J7-04,LX,RX,,摇杆 X 滑动端
+模拟,STICK_Y,PB5,53,J7-03,LY,RY,,摇杆 Y 滑动端
+模拟,TRIG_A,PB6,54,J7-02,LT,RT,,模拟扳机输出
+触摸,CTB0,PC0,60,J8-02,T1,T1,,绝缘电极 1
+触摸,CTB1,PC1,61,J8-06,T2,T2,,绝缘电极 2
+体感,IMU_CS,PE0,21,J7-30,CS,CS,,接 nCS 并用 10 kΩ 上拉
+体感,IMU_SCK,PE1,22,J7-29,SCK,SCK,,接 SCLK
+体感,IMU_MOSI,PE2,23,J7-28,MOSI,MOSI,,接 SDI / SDA
+体感,IMU_MISO,PE3,24,J7-27,MISO,MISO,,接 SDO / AD0
+指示,LED_R,PC7,42,J7-06,红,红,红,J7 的 5 与 6 短接
+指示,LED_G,PC4,64,J7-12,绿,绿,绿,J7 的 11 与 12 短接
+指示,LED_B,PC6,41,J7-08,蓝,蓝,蓝,J7 的 7 与 8 短接
+USB,USB0_DM,PA3,33,J6,D−,D−,D−,板上高速 USB 走线
+USB,USB0_DP,PA4,34,J6,D＋,D＋,D＋,板上高速 USB 走线
+调试,SWS,PA7,37,J3-09,SWS,SWS,SWS,优先使用 J12 板载 BEVK

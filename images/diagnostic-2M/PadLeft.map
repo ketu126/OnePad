@@ -1,0 +1,1329 @@
+Archive member included to satisfy reference by file (symbol)
+
+sdk/chip/tl322x/drivers/lib/libdriver_d25f.a(mspi.o)
+                              s4.o (symbol from plugin) (mspi_slave_device_addr_space_config)
+sdk/chip/tl322x/drivers/lib/libdriver_d25f.a(clock.o)
+                              a1_0.o (symbol from plugin) (clock_init)
+sdk/chip/tl322x/drivers/lib/libdriver_d25f.a(sys.o)
+                              s3.o (symbol from plugin) (sys_init)
+sdk/chip/tl322x/drivers/lib/libdriver_d25f.a(plic.o)
+                              s10.o (symbol from plugin) (g_plic_preempt_en)
+sdk/chip/tl322x/drivers/lib/libdriver_d25f.a(core.o)
+                              clock.o (symbol from plugin) (core_cclk_delay_tick)
+sdk/chip/tl322x/drivers/lib/libdriver_d25f.a(stimer.o)
+                              s8.o (symbol from plugin) (delay_us)
+sdk/chip/tl322x/drivers/lib/libdriver_d25f.a(nvm.o)
+                              sys.o (symbol from plugin) (nvm_read_creg)
+sdk/chip/tl322x/drivers/lib/libdriver_d25f.a(analog.o)
+                              clock.o (symbol from plugin) (analog_set_clk)
+sdk/chip/tl322x/drivers/lib/libdriver_d25f.a(flash_base.o)
+                              s17.o (symbol from plugin) (flash_mspi_read_ram)
+sdk/chip/tl322x/drivers/lib/libdriver_d25f.a(efuse.o)
+                              clock.o (symbol from plugin) (efuse_timing_cfg)
+sdk/chip/tl322x/drivers/lib/libdriver_d25f.a(rf_ble.o)
+                              a1_2.o (symbol from plugin) (rf_set_ble_chn)
+sdk/chip/tl322x/drivers/lib/libdriver_d25f.a(rf_common.o)
+                              rf_ble.o (symbol from plugin) (g_rf_hp_mode)
+sdk/chip/tl322x/drivers/lib/libdriver_d25f.a(pm_internal.o)
+                              clock.o (symbol from plugin) (pm_bbpll_power_down)
+sdk/chip/tl322x/drivers/lib/libdriver_d25f.a(pm.o)
+                              sys.o (symbol from plugin) (g_areg_aon_0a)
+/cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libc.a(memcmp.S.o)
+                              /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o (memcmp)
+/cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libc.a(memcpy.S.o)
+                              /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o (memcpy)
+/cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libc.a(memset.S.o)
+                              /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o (memset)
+
+Discarded input sections
+
+ .data          0x00000000        0x0 s0.o
+ .bss           0x00000000        0x0 s0.o
+ .data          0x00000000        0x0 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss           0x00000000        0x0 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .text.spi_txfifo_num_is_word
+                0x00000000       0x5a /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .srodata.g_drv_api_error_timeout_us
+                0x00000000        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.g_adc_rx_fifo_index
+                0x00000000        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .data          0x00000000        0x0 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .bss           0x00000000        0x0 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.g_debug_flag
+                0x00000000        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.g_keyscan_col_cnt
+                0x00000000        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .bss.g_keyscan_col
+                0x00000000       0x1f /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.mtime_clock_source
+                0x00000000        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sdata.g_sd_adc_divider
+                0x00000000        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sdata.g_sd_adc_downsample_rate
+                0x00000000        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.Data_Pack_Max_Len
+                0x00000000        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.Head_Pack_Len
+                0x00000000        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.USB_RecLen
+                0x00000000        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.HID_Set_Report_Flag
+                0x00000000        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .data          0x00000000        0x0 /cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libc.a(memcmp.S.o)
+ .bss           0x00000000        0x0 /cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libc.a(memcmp.S.o)
+ .data          0x00000000        0x0 /cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libc.a(memcpy.S.o)
+ .bss           0x00000000        0x0 /cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libc.a(memcpy.S.o)
+ .data          0x00000000        0x0 /cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libc.a(memset.S.o)
+ .bss           0x00000000        0x0 /cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libc.a(memset.S.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x00000000         0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD s0.o
+LOAD s1.o
+LOAD /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+LOAD /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+LOAD s2.o
+LOAD s3.o
+LOAD s4.o
+LOAD s5.o
+LOAD s6.o
+LOAD s7.o
+LOAD s8.o
+LOAD s9.o
+LOAD s10.o
+LOAD s11.o
+LOAD s12.o
+LOAD s13.o
+LOAD s14.o
+LOAD s15.o
+LOAD s16.o
+LOAD s17.o
+LOAD s18.o
+LOAD s19.o
+LOAD s20.o
+LOAD s21.o
+LOAD s22.o
+LOAD s23.o
+LOAD s24.o
+LOAD s25.o
+LOAD s26.o
+LOAD s27.o
+LOAD s28.o
+LOAD s29.o
+LOAD s30.o
+LOAD s31.o
+LOAD s32.o
+LOAD s33.o
+LOAD s34.o
+LOAD s35.o
+LOAD s36.o
+LOAD s37.o
+LOAD a1_0.o
+LOAD a1_1.o
+LOAD a1_2.o
+LOAD a1_3.o
+LOAD a1_4.o
+LOAD a1_5.o
+LOAD sdk/chip/tl322x/drivers/lib/libdriver_d25f.a
+LOAD /cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/mext-dsp/libgcc.a
+START GROUP
+LOAD /cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libc.a
+LOAD /cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libgloss.a
+END GROUP
+LOAD /cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/mext-dsp/libgcc.a
+                0x00400000                NVM_LMA = 0x400000
+                0x00400000                PROVIDE (NVM_BIN_BEGIN = NVM_LMA)
+
+.nvm_code
+ *(.nvm_code)
+                0x00000000                . = ALIGN (0x8)
+
+.nvm_rodata
+ *(.nvm_rodata)
+                0x00000000                . = ALIGN (0x8)
+
+.nvm_rwdata_nocopy
+                0x00400000        0x0
+ *(.nvm_rwdata_nocopy)
+                0x20000000                NDS_SAG_LMA_FLASH = 0x20000000
+                0x20000000                . = 0x20000000
+                0x20000000                PROVIDE (BIN_BEGIN = .)
+
+.vectors        0x20000000      0x1ba
+ *(.vectors)
+ .vectors       0x20000000      0x1ba s0.o
+                0x20000000                _RESET_ENTRY
+                0x00000000                . = 0x0
+
+.retention_reset
+                0x00000000      0x1ec load address 0x200001bc
+ *(.retention_reset)
+ .retention_reset
+                0x00000000      0x1ec s0.o
+                0x00000000                _IRESET_ENTRY
+                0x00000000                PROVIDE (_RETENTION_RESET_VMA_START = ADDR (.retention_reset))
+                0x200001bc                PROVIDE (_RETENTION_RESET_LMA_START = LOADADDR (.retention_reset))
+                0x000001ec                PROVIDE (_RETENTION_RESET_VMA_END = .)
+
+.retention_data
+                0x000001ec       0xe6 load address 0x200003a8
+ *(.retention_data)
+ .retention_data
+                0x000001ec       0x60 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x000001ec                g_areg_0x102
+                0x000001f0                g_areg_0x101
+                0x000001f4                g_areg_aon_05
+                0x000001fc                g_adc_vref_offset
+                0x00000204                g_adc_vref
+                0x00000218                g_rf_dcoc2m_iq_code
+                0x00000230                g_adc_sar1_gpio_calib_vref_offset
+                0x00000234                g_adc_sar1_gpio_calib_vref
+                0x00000238                g_adc_sar0_vbat_calib_vref_offset
+                0x0000023c                g_adc_sar0_vbat_calib_vref
+                0x00000240                g_adc_sar0_gpio_calib_vref_offset
+                0x00000244                g_adc_sar0_gpio_calib_vref
+ .retention_data
+                0x0000024c       0x86 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+                0x00000264                g_pm_multi_addr
+                0x000001ec                PROVIDE (_RETENTION_DATA_VMA_START = ADDR (.retention_data))
+                0x200003a8                PROVIDE (_RETENTION_DATA_LMA_START = LOADADDR (.retention_data))
+                0x000002d2                PROVIDE (_RETENTION_DATA_VMA_END = .)
+
+.ram_code       0x00000300     0x9a24 load address 0x20000500
+ *(.ram_code)
+ .ram_code      0x00000300      0x104 s0.o
+                0x00000300                __vectors
+ *fill*         0x00000404        0x0 
+ .ram_code      0x00000404     0x7584 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x000009c8                mspi_busy.lto_priv.0.lto_priv.0
+                0x00000a18                drv_timeout_handler
+                0x00003100                trap_entry
+                0x00003268                entry_irq14
+                0x00003368                entry_irq15
+                0x00003468                entry_irq4
+                0x00003568                clock_get_32k_tick
+                0x0000358c                clock_save_clock_config
+                0x000035e0                plic_enter_critical_sec
+                0x00003638                plic_exit_critical_sec
+                0x00003684                plic_clr_all_request
+                0x000036ac                core_cclk_delay_tick
+                0x000036e8                clock_set_32k_tick
+                0x0000373c                wait_condition_fails_or_timeout
+                0x000037c0                mspi_write
+                0x000037f8                mspi_read
+                0x00003830                sys_reboot_ram
+                0x00003a14                stimer_enable
+                0x00003a90                stimer_disable
+                0x00003aec                analog_read_reg8
+                0x00003b94                wd_32k_get_status
+                0x00003bac                analog_write_reg8
+                0x0000768c                clock_set_all_clock_to_default
+                0x00007698                clock_restore_clock_config
+                0x00007854                crystal_manual_settle
+                0x0000789c                analog_write_reg16
+ *fill*         0x00007988        0x0 
+ .ram_code      0x00007988     0x239c /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+                0x00007988                analog_txbuf_no_empty
+                0x00007998                analog_busy
+                0x00008358                flash_mspi_read_ram
+                0x00008468                flash_get_mspi_error
+                0x000084dc                efuse_timing_cfg
+                0x00008590                rf_set_crc_len
+                0x000085a4                rf_set_crc_init_value
+                0x000085b0                rf_set_crc_poly
+                0x000085bc                rf_set_crc_start_cal_byte_pos
+                0x000085d0                rf_set_crc_xor_out
+                0x000085dc                rf_set_crc_byte_order
+                0x000085f4                rf_rx_dcoc2m_cali_by_sw
+                0x00008884                pm_bbpll_power_down
+                0x000088c4                pm_sys_reboot_with_reason
+                0x000089c0                pm_bbpll_power_up
+                0x000090fc                delay_ms.constprop.0
+                0x0000911c                rf_set_ble_chn.constprop.0
+                0x00009130                stick.constprop.0
+                0x00009200                rf_start_stx2rx.constprop.0
+                0x00009238                rf_start_stx.constprop.0
+                0x00009270                wait_condition_fails_or_timeout_with_param.constprop.0
+                0x000092f8                flash_mspi_write_ram.constprop.0
+                0x000094ec                sys_init.constprop.0
+                0x00009830                analog_read_reg32.constprop.0
+                0x000098d8                pm_update_status_info.constprop.0
+                0x000099a0                pm_set_dig_ldo.constprop.0.isra.0
+                0x00009bcc                power_adc_protected_mode.isra.0
+ *libgcc.a:save-restore.o()
+ *(.exec.itable)
+                0x00009d24                PROVIDE (_RAMCODE_VMA_END = .)
+                0x00000300                PROVIDE (_RAMCODE_VMA_START = ADDR (.ram_code))
+                0x20000500                PROVIDE (_RAMCODE_LMA_START = LOADADDR (.ram_code))
+                [!provide]                        PROVIDE (_RAMCODE_SIZE = SIZEOF (.ram_code))
+                0x20009f28                . = ALIGN ((LOADADDR (.ram_code) + SIZEOF (.ram_code)), 0x8)
+
+.text           0x20009f28     0x5a12
+ *(.text .stub .text.* .gnu.linkonce.t.*)
+ .text          0x20009f28        0x4 s0.o
+                0x20009f28                entry_irq25
+                0x20009f28                entry_irq13
+                0x20009f28                entry_irq27
+                0x20009f28                entry_irq60
+                0x20009f28                entry_irq1
+                0x20009f28                entry_irq52
+                0x20009f28                entry_irq50
+                0x20009f28                entry_irq62
+                0x20009f28                entry_irq58
+                0x20009f28                entry_irq10
+                0x20009f28                entry_irq21
+                0x20009f28                entry_irq48
+                0x20009f28                entry_irq8
+                0x20009f28                entry_irq33
+                0x20009f28                entry_irq12
+                0x20009f28                entry_irq2
+                0x20009f28                entry_irq51
+                0x20009f28                entry_irq28
+                0x20009f28                entry_irq43
+                0x20009f28                entry_irq20
+                0x20009f28                entry_irq63
+                0x20009f28                entry_irq46
+                0x20009f28                entry_irq31
+                0x20009f28                entry_irq16
+                0x20009f28                entry_irq53
+                0x20009f28                entry_irq11
+                0x20009f28                entry_irq5
+                0x20009f28                entry_irq23
+                0x20009f28                entry_irq55
+                0x20009f28                entry_irq34
+                0x20009f28                entry_irq36
+                0x20009f28                entry_irq44
+                0x20009f28                entry_irq45
+                0x20009f28                entry_irq26
+                0x20009f28                entry_irq41
+                0x20009f28                entry_irq61
+                0x20009f28                entry_irq38
+                0x20009f28                entry_irq59
+                0x20009f28                entry_irq6
+                0x20009f28                default_irq_entry
+                0x20009f28                entry_irq3
+                0x20009f28                entry_irq39
+                0x20009f28                entry_irq49
+                0x20009f28                entry_irq57
+                0x20009f28                entry_irq47
+                0x20009f28                entry_irq22
+                0x20009f28                entry_irq30
+                0x20009f28                entry_irq42
+                0x20009f28                entry_irq24
+                0x20009f28                entry_irq19
+                0x20009f28                entry_irq17
+                0x20009f28                entry_irq9
+                0x20009f28                entry_irq56
+                0x20009f28                entry_irq35
+                0x20009f28                entry_irq37
+                0x20009f28                entry_irq54
+                0x20009f28                entry_irq40
+                0x20009f28                entry_irq29
+                0x20009f28                entry_irq64
+                0x20009f28                entry_irq7
+                0x20009f28                entry_irq32
+                0x20009f28                entry_irq18
+                0x20009f2a                trap_handler
+ *fill*         0x20009f2c        0x0 
+ .text          0x20009f2c      0x154 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a03c                flash_read_mid_with_device_num
+                0x2000a070                tlk_sys_reboot
+ *fill*         0x2000a080        0x0 
+ .text.sd_adc_set_vbat_calib_vref
+                0x2000a080        0xa /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000a08a        0x2 
+ .text.sd_adc_set_single_gpio_calib_vref
+                0x2000a08c        0xa /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000a096        0x2 
+ .text.adc_set_sar1_gpio_calib_vref
+                0x2000a098        0xa /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000a0a2        0x2 
+ .text.adc_set_sar0_vbat_calib_vref
+                0x2000a0a4        0xa /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000a0ae        0x2 
+ .text.adc_set_sar0_gpio_calib_vref
+                0x2000a0b0        0xa /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000a0ba        0x2 
+ .text.ctb_timeout_handler
+                0x2000a0bc        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000a0be        0x2 
+ .text.spi_is_busy.lto_priv.0
+                0x2000a0c0       0x30 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a0c0                spi_is_busy.lto_priv.0
+ *fill*         0x2000a0f0        0x0 
+ .text.lspi_timeout_handler
+                0x2000a0f0        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000a0f8        0x0 
+ .text.gspi_timeout_handler
+                0x2000a0f8        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000a100        0x0 
+ .text.gspi1_timeout_handler
+                0x2000a100        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000a108        0x0 
+ .text.gspi2_timeout_handler
+                0x2000a108        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000a110        0x0 
+ .text.gspi3_timeout_handler
+                0x2000a110        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000a118        0x0 
+ .text.gspi4_timeout_handler
+                0x2000a118        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000a120        0x0 
+ .text.spi_txfifo_is_full
+                0x2000a120       0x30 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a120                spi_txfifo_is_full
+ *fill*         0x2000a150        0x0 
+ .text.spi_rxfifo_is_empty
+                0x2000a150       0x30 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a150                spi_rxfifo_is_empty
+ *fill*         0x2000a180        0x0 
+ .text.spi_rxfifo_num_is_word
+                0x2000a180       0x3e /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a180                spi_rxfifo_num_is_word
+ *fill*         0x2000a1be        0x2 
+ .text.spi_set_dma
+                0x2000a1c0       0x6e /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000a22e        0x2 
+ .text.usb0hw_write_ep_data
+                0x2000a230       0xd6 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000a306        0x2 
+ .text.usb0hw_read_ep_data
+                0x2000a308       0xa8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .text.validWheel
+                0x2000a3b0       0xa2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000a452        0x2 
+ .text.fullRate
+                0x2000a454       0x4a /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000a49e        0x2 
+ .text.user_get_efuse_ieee_addr
+                0x2000a4a0       0x4c /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .text.flash_write_status_mid146085_with_device_num
+                0x2000a4ec       0xb6 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a4ec                flash_write_status_mid146085_with_device_num
+ *fill*         0x2000a5a2        0x2 
+ .text.flash_lock_mid146085_with_device_num
+                0x2000a5a4       0x32 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a5a4                flash_lock_mid146085_with_device_num
+ *fill*         0x2000a5d6        0x2 
+ .text.flash_unlock_mid146085_with_device_num
+                0x2000a5d8       0x2a /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a5d8                flash_unlock_mid146085_with_device_num
+ *fill*         0x2000a602        0x2 
+ .text.flash_write_status_mid1460c8_with_device_num
+                0x2000a604        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a604                flash_write_status_mid1460c8_with_device_num
+ *fill*         0x2000a606        0x2 
+ .text.flash_lock_mid1460c8_with_device_num
+                0x2000a608        0xc /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a608                flash_lock_mid1460c8_with_device_num
+ *fill*         0x2000a614        0x0 
+ .text.flash_write_status_mid156085_with_device_num
+                0x2000a614        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a614                flash_write_status_mid156085_with_device_num
+ *fill*         0x2000a616        0x2 
+ .text.flash_lock_mid156085_with_device_num
+                0x2000a618       0x32 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a618                flash_lock_mid156085_with_device_num
+ *fill*         0x2000a64a        0x2 
+ .text.flash_unlock_mid156085_with_device_num
+                0x2000a64c       0x2a /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a64c                flash_unlock_mid156085_with_device_num
+ *fill*         0x2000a676        0x2 
+ .text.flash_write_status_mid1560c8_with_device_num
+                0x2000a678        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a678                flash_write_status_mid1560c8_with_device_num
+ *fill*         0x2000a67a        0x2 
+ .text.flash_lock_mid1560c8_with_device_num
+                0x2000a67c        0xc /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a67c                flash_lock_mid1560c8_with_device_num
+ *fill*         0x2000a688        0x0 
+ .text.flash_get_lock_block_mid146085_with_device_num
+                0x2000a688       0x3a /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a688                flash_get_lock_block_mid146085_with_device_num
+ *fill*         0x2000a6c2        0x2 
+ .text.flash_unlock_mid1460c8_with_device_num
+                0x2000a6c4       0x82 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a6c4                flash_unlock_mid1460c8_with_device_num
+ *fill*         0x2000a746        0x2 
+ .text.flash_get_lock_block_mid1460c8_with_device_num
+                0x2000a748       0x3e /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a748                flash_get_lock_block_mid1460c8_with_device_num
+ *fill*         0x2000a786        0x2 
+ .text.flash_get_lock_block_mid156085_with_device_num
+                0x2000a788       0x3e /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a788                flash_get_lock_block_mid156085_with_device_num
+ *fill*         0x2000a7c6        0x2 
+ .text.flash_unlock_mid1560c8_with_device_num
+                0x2000a7c8       0x8a /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a7c8                flash_unlock_mid1560c8_with_device_num
+ *fill*         0x2000a852        0x2 
+ .text.flash_get_lock_block_mid1560c8_with_device_num
+                0x2000a854       0x3e /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a854                flash_get_lock_block_mid1560c8_with_device_num
+ *fill*         0x2000a892        0x2 
+ .text.flash_write_status_mid166085_with_device_num
+                0x2000a894       0xbe /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a894                flash_write_status_mid166085_with_device_num
+ *fill*         0x2000a952        0x2 
+ .text.flash_lock_mid166085_with_device_num
+                0x2000a954       0x32 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a954                flash_lock_mid166085_with_device_num
+ *fill*         0x2000a986        0x2 
+ .text.flash_unlock_mid166085_with_device_num
+                0x2000a988       0x2a /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a988                flash_unlock_mid166085_with_device_num
+ *fill*         0x2000a9b2        0x2 
+ .text.flash_get_lock_block_mid166085_with_device_num
+                0x2000a9b4       0x3e /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000a9b4                flash_get_lock_block_mid166085_with_device_num
+ *fill*         0x2000a9f2        0x2 
+ .text.transfer
+                0x2000a9f4      0x100 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .text.opDescriptors
+                0x2000aaf4      0x1e2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000acd6        0x2 
+ .text.finishTx
+                0x2000acd8      0x13a /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000ae12        0x2 
+ .text.flush    0x2000ae14      0x172 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000af86        0x2 
+ .text.ctb_get_calib_done
+                0x2000af88       0x1c /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000afa4        0x0 
+ .text.calibration_func
+                0x2000afa4      0x2ea /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000b28e        0x2 
+ .text.gpio_analog_resistance_init
+                0x2000b290      0x104 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .text.gpio_input_en
+                0x2000b394       0x96 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000b42a        0x2 
+ .text.jtag_sdp_set_pin
+                0x2000b42c       0x5e /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000b48a        0x2 
+ .text.gpio_input_dis
+                0x2000b48c       0x92 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000b51e        0x2 
+ .text.gpio_set_up_down_res
+                0x2000b520       0xa2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000b5c2        0x2 
+ .text.adc_pin_config
+                0x2000b5c4       0x6e /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000b5c4                adc_pin_config
+ *fill*         0x2000b632        0x2 
+ .text.gspi_set_pin_mux.part.0
+                0x2000b634      0x126 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000b75a        0x2 
+ .text.spiSpeed
+                0x2000b75c      0x158 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .text.key      0x2000b8b4       0x4e /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000b902        0x2 
+ .text.usbAttach
+                0x2000b904      0x160 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000ba64        0x0 
+ .text.ctb_calib_chn_threshold
+                0x2000ba64       0x94 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .text.startup.main
+                0x2000baf8     0x2fea /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000baf8                main
+ *fill*         0x2000eae2        0x2 
+ .text          0x2000eae4      0x292 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+                0x2000eb68                flash_read_config.constprop.0
+                0x2000ec70                flash_write_config.constprop.0
+                0x2000eca8                flash_read_uid_with_device_num.constprop.0
+                0x2000ecd4                flash_read_mid_uid_with_check_with_device_num.constprop.0
+                0x2000ed74                flash_page_program_ex.isra.0
+ *fill*         0x2000ed76        0x2 
+ .text.rf_get_adc_iq
+                0x2000ed78       0x88 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ *fill*         0x2000ee00        0x0 
+ .text.efuse_read
+                0x2000ee00       0x96 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+                0x2000ee00                efuse_read
+ *fill*         0x2000ee96        0x2 
+ .text.efuse_set_sd_adc_calib_value
+                0x2000ee98       0x40 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+                0x2000ee98                efuse_set_sd_adc_calib_value
+ .text.efuse_set_sar_adc_calib_value
+                0x2000eed8       0x3c /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+                0x2000eed8                efuse_set_sar_adc_calib_value
+ .text.PairTick.constprop.0
+                0x2000ef14      0x302 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+                0x2000ef14                PairTick.constprop.0
+ *fill*         0x2000f216        0x2 
+ .text.spi_write.constprop.0.isra.0
+                0x2000f218       0x68 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+                0x2000f218                spi_write.constprop.0.isra.0
+ .text.spi_master_write_read.constprop.0
+                0x2000f280      0x1c4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+                0x2000f280                spi_master_write_read.constprop.0
+ *fill*         0x2000f444        0x0 
+ .text.adc_channel_sample_init.constprop.0
+                0x2000f444      0x34a /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+                0x2000f444                adc_channel_sample_init.constprop.0
+ *fill*         0x2000f78e        0x2 
+ .text.adc_power_off.constprop.0
+                0x2000f790       0x70 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+                0x2000f790                adc_power_off.constprop.0
+ *fill*         0x2000f800        0x0 
+ .text          0x2000f800       0x44 /cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libc.a(memcmp.S.o)
+                0x2000f800                memcmp
+ .text          0x2000f844       0x70 /cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libc.a(memcpy.S.o)
+                0x2000f844                memcpy
+ *fill*         0x2000f8b4        0x0 
+ .text          0x2000f8b4       0x86 /cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libc.a(memset.S.o)
+                0x2000f8b4                memset
+ *(.text.*personality*)
+ *(.gnu.warning)
+
+.rodata         0x2000f940      0x520
+ *(.rodata .rodata.* .gnu.linkonce.r.*)
+ .rodata        0x2000f940      0x264 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .rodata.opDescriptors.cst4
+                0x2000fba4       0x28 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .rodata.str1.4
+                0x2000fbcc        0xf /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000fbdb        0x5 
+ .rodata.sys_pll_bb_clk
+                0x2000fbe0       0x60 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .rodata.wave.20
+                0x2000fc40       0x60 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .rodata.hats.1
+                0x2000fca0        0x9 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000fca9        0x3 
+ .rodata.ds.2   0x2000fcac       0x20 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .rodata.xb.3   0x2000fccc       0x20 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .rodata.calibration.0
+                0x2000fcec       0x22 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000fd0e        0x2 
+ .rodata.MyBOSDesc
+                0x2000fd10        0xc /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .rodata.MyQuaDesc
+                0x2000fd1c        0xa /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000fd26        0x2 
+ .rodata.MySerNumInfo
+                0x2000fd28        0xc /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .rodata.MyProdInfo
+                0x2000fd34       0x16 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000fd4a        0x2 
+ .rodata.MyManuInfo
+                0x2000fd4c        0xe /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000fd5a        0x2 
+ .rodata.opOS   0x2000fd5c       0x12 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x2000fd6e        0x2 
+ .rodata.flash_list
+                0x2000fd70       0xa0 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x2000fd70                flash_list
+ .rodata.odr.2  0x2000fe10        0xc /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .rodata.period.3
+                0x2000fe1c       0x18 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .rodata.str1.4
+                0x2000fe34       0x11 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ *(.srodata.cst16)
+ *(.srodata.cst8)
+ *(.srodata.cst4)
+ *fill*         0x2000fe45        0x3 
+ .srodata.cst4  0x2000fe48        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .srodata.cst4  0x2000fe50        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ *(.srodata.cst2)
+ *(.srodata .srodata.*)
+ .srodata.hz.4  0x2000fe54        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .srodata.MyLangDescr
+                0x2000fe5c        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+
+.rela.dyn       0x2000fe60        0x0
+ .rela.vectors  0x2000fe60        0x0 s0.o
+ .rela.retention_reset
+                0x2000fe60        0x0 s0.o
+ .rela.ram_code
+                0x2000fe60        0x0 s0.o
+
+.eh_frame_hdr   0x2000fe60        0x0
+ *(.eh_frame_hdr)
+                0x2000fe60                . = ALIGN (0x20)
+
+.eh_frame       0x2000fe60        0x0
+ *(.eh_frame)
+                0x00000000                PROVIDE (_ILM_USE_START = ADDR (.retention_reset))
+                0x00009d24                PROVIDE (_ILM_USE_END = _RAMCODE_VMA_END)
+                0x00009d24                PROVIDE (_ILM_USE_SIZE = (_ILM_USE_END - _ILM_USE_START))
+                0x00080000                . = 0x80000
+                0x00080800                PROVIDE (__global_pointer$ = (. + 0x800))
+
+.rf_certification_cfg
+                0x00080000        0x0 load address 0x2000fe60
+ *(.rf_certification_cfg)
+                [!provide]                        PROVIDE (_RF_CERTIFICATION_CFG_ADDR_OFFSET = (LOADADDR (.rf_certification_cfg) - BIN_BEGIN))
+
+.data           0x00080000      0x162 load address 0x2000fe60
+ *(.data .data.* .gnu.linkonce.d.*)
+ .data.flash_handler
+                0x00080000       0x30 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .data.config   0x00080030       0x20 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .data.ctb_in_pins
+                0x00080050       0x40 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .data.pad      0x00080090       0x1f /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000800af        0x1 
+ .data.g_spi_timeout_error
+                0x000800b0       0x48 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x000800b0                g_spi_timeout_error
+ .data.ctb_threshold
+                0x000800f8       0x40 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *(.gnu.linkonce.d.*personality*)
+ *(.sdata .sdata.* .gnu.linkonce.s.*)
+ .sdata.sys_clk_config
+                0x00080138        0x7 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x00080138                sys_clk_config
+ *fill*         0x0008013f        0x1 
+ .sdata.g_24m_rc_is_used
+                0x00080140        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080141        0x3 
+ .sdata.sent.10
+                0x00080144        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sdata.protocol
+                0x0008014c        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008014e        0x2 
+ .sdata.g_adc_pga_ctrl_shadow
+                0x00080150        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x00080150                g_adc_pga_ctrl_shadow
+ *fill*         0x00080152        0x2 
+ .sdata.g_adc_res_m_shadow
+                0x00080154        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x00080154                g_adc_res_m_shadow
+ *fill*         0x00080156        0x2 
+ .sdata.fifo.1  0x00080158        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sdata.sys_clk
+                0x0008015c        0x6 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x0008015c                sys_clk
+ *(.sdata2 .sdata2.* .gnu.linkonce.s.*)
+                0x00080162                PROVIDE (_DATA_VMA_END = .)
+                0x00080000                PROVIDE (_DATA_VMA_START = ADDR (.data))
+                0x2000fe60                PROVIDE (_DATA_LMA_START = LOADADDR (.data))
+                0x00080168                . = ALIGN (0x8)
+
+.nvm_rwdata_copy
+                0x00080168        0x0 load address 0x00400000
+                0x00080168                PROVIDE (__NVM_RWDATA_COPY_START = .)
+ *(.nvm_rwdata_copy*)
+                0x00080168                PROVIDE (__NVM_RWDATA_COPY_END = .)
+                0x00400000                PROVIDE (__NVM_RWDATA_COPY_LOAD = LOADADDR (.nvm_rwdata_copy))
+                0x00080168                . = ALIGN (0x8)
+                0x00080168                PROVIDE (_BSS_VMA_START = .)
+
+.sbss           0x00080168      0x3e0 load address 0x2000ffc8
+ *(.dynsbss)
+ *(.sbss .sbss.* .gnu.linkonce.sb.*)
+ .sbss.g_bbpll_is_used
+                0x00080168        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x00080168                g_bbpll_is_used
+ *fill*         0x00080169        0x3 
+ .sbss.switchStart
+                0x0008016c        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.switching
+                0x00080170        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080171        0x3 
+ .sbss.lastBank.16
+                0x00080174        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080176        0x2 
+ .sbss.then.18  0x00080178        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.lastSeq.21
+                0x00080180        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080182        0x2 
+ .sbss.count.22
+                0x00080184        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080186        0x2 
+ .sbss.steps.24
+                0x00080188        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008018a        0x2 
+ .sbss.bounds.25
+                0x0008018c        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.turns.26
+                0x00080194        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080196        0x2 
+ .sbss.sector.27
+                0x00080198        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008019a        0x2 
+ .sbss.range.28
+                0x0008019c        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.wheelEdges
+                0x000801a4        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.off.29   0x000801ac        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.known.31
+                0x000801b4        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.phaseTick.32
+                0x000801bc        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.oldLayer
+                0x000801c4        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000801c6        0x2 
+ .sbss.credit.5
+                0x000801c8        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.old.6    0x000801cc        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000801cd        0x3 
+ .sbss.prev.7   0x000801d0        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.seq.0    0x000801d4        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000801d5        0x3 
+ .sbss.held     0x000801d8        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000801da        0x2 
+ .sbss.prevMask
+                0x000801dc        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.prevShoulder
+                0x000801e4        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000801e6        0x2 
+ .sbss.touchDown
+                0x000801e8        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000801ea        0x2 
+ .sbss.axisRef  0x000801ec        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.axes     0x000801f0        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.cfgTick.34
+                0x000801f8        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.last     0x000801fc        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.live     0x00080204        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080206        0x2 
+ .sbss.dirty.35
+                0x00080208        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080209        0x3 
+ .sbss.lastTick
+                0x0008020c        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.packetLength
+                0x00080210        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.wirePage
+                0x00080218        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080219        0x3 
+ .sbss.last.8   0x0008021c        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008021d        0x3 
+ .sbss.buttons.9
+                0x00080220        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080221        0x3 
+ .sbss.wheel.11
+                0x00080224        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080225        0x3 
+ .sbss.prev.12  0x00080228        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008022a        0x2 
+ .sbss.bank.14  0x0008022c        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008022e        0x2 
+ .sbss.last.15  0x00080230        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.mouse    0x00080234        0x5 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080239        0x3 
+ .sbss.kb       0x0008023c        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.g_adc_pre_scale
+                0x00080244        0x6 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x00080244                g_adc_pre_scale
+ *fill*         0x0008024a        0x2 
+ .sbss.debounced.19
+                0x0008024c        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008024d        0x3 
+ .sbss.prevExtra.20
+                0x00080250        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080251        0x3 
+ .sbss.stable.21
+                0x00080254        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080255        0x3 
+ .sbss.previous
+                0x00080258        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080259        0x3 
+ .sbss.sx.22    0x0008025c        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008025e        0x2 
+ .sbss.sy.23    0x00080260        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080262        0x2 
+ .sbss.st.24    0x00080264        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080266        0x2 
+ .sbss.phase.25
+                0x00080268        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080269        0x3 
+ .sbss.phase.40
+                0x0008026c        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008026d        0x3 
+ .sbss.phase.41
+                0x00080270        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080271        0x3 
+ .sbss.duty.lto_priv.0
+                0x00080274        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x00080274                duty.lto_priv.0
+ .sbss.sub.42   0x00080278        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080279        0x3 
+ .sbss.gotAck.lto_priv.0
+                0x0008027c        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x0008027c                gotAck.lto_priv.0
+ *fill*         0x0008027d        0x3 
+ .sbss.remoteMode.lto_priv.0
+                0x00080280        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x00080280                remoteMode.lto_priv.0
+ *fill*         0x00080281        0x3 
+ .sbss.previousStep
+                0x00080284        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.misses   0x00080288        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080289        0x3 
+ .sbss.lastActivity
+                0x0008028c        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.activitySeen
+                0x00080290        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080291        0x3 
+ .sbss.timingPage
+                0x00080294        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080295        0x3 
+ .sbss.published
+                0x00080298        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080299        0x3 
+ .sbss.extraKeys
+                0x0008029c        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008029e        0x2 
+ .sbss.adcLive  0x000802a0        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.fnActive
+                0x000802a8        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000802aa        0x2 
+ .sbss.inputCount
+                0x000802ac        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.imuDiag  0x000802b4        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.imuReads
+                0x000802b8        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.rawScans
+                0x000802c0        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.ticks    0x000802c8        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.wheelView
+                0x000802cc        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.wireLength
+                0x000802d4        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000802d5        0x3 
+ .sbss.idle     0x000802d8        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000802da        0x2 
+ .sbss.halted   0x000802dc        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.cal      0x000802e0        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000802e2        0x2 
+ .sbss.confirmStep
+                0x000802e4        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000802e6        0x2 
+ .sbss.progressCal
+                0x000802e8        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000802ea        0x2 
+ .sbss.requestSave.lto_priv.0
+                0x000802ec        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x000802ec                requestSave.lto_priv.0
+ *fill*         0x000802ed        0x3 
+ .sbss.saveState.lto_priv.0
+                0x000802f0        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x000802f0                saveState.lto_priv.0
+ *fill*         0x000802f1        0x3 
+ .sbss.nextBlock.44
+                0x000802f4        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000802f5        0x3 
+ .sbss.writing.45
+                0x000802f8        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000802f9        0x3 
+ .sbss.block    0x000802fc        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000802fd        0x3 
+ .sbss.selected
+                0x00080300        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080301        0x3 
+ .sbss.resetBaseline
+                0x00080304        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080306        0x2 
+ .sbss.ackSent  0x00080308        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.ackOK    0x00080310        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.signalDb
+                0x00080318        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008031a        0x2 
+ .sbss.seqLoss  0x0008031c        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.queueFull
+                0x00080324        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.burstSize
+                0x0008032c        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.peakLoss
+                0x00080334        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.recovered
+                0x0008033c        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.timingReset
+                0x00080344        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080345        0x3 
+ .sbss.setup    0x00080348        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.pending  0x00080350        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080351        0x3 
+ .sbss.opMode   0x00080354        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x00080354                opMode
+ *fill*         0x00080355        0x3 
+ .sbss.eventSeen
+                0x00080358        0x3 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008035b        0x1 
+ .sbss.rxPackets
+                0x0008035c        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.underRuns
+                0x00080364        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.wireRate
+                0x00080368        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080369        0x3 
+ .sbss.usbCount
+                0x0008036c        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.scanClock
+                0x00080370        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.opAuxBusy
+                0x00080374        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080375        0x3 
+ .sbss.UploadPoint_Busy
+                0x00080378        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080379        0x3 
+ .sbss.configuration
+                0x0008037c        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008037d        0x3 
+ .sbss.g_mid_matched
+                0x00080380        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.identity
+                0x00080384        0x6 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008038a        0x2 
+ .sbss.slotBase
+                0x0008038c        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.pendingMode.lto_priv.0
+                0x00080390        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x00080390                pendingMode.lto_priv.0
+ *fill*         0x00080391        0x3 
+ .sbss.g_chip_version
+                0x00080394        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x00080394                g_chip_version
+ .sbss.crcErrors
+                0x00080398        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.rxRetries
+                0x0008039c        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.slow.4   0x000803a0        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000803a2        0x2 
+ .sbss.avg.5    0x000803a4        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.base.6   0x000803ac        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.accepted.10
+                0x000803b4        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.poll.11  0x000803bc        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.remotePower
+                0x000803c0        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000803c2        0x2 
+ .sbss.havePower.lto_priv.0
+                0x000803c4        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x000803c4                havePower.lto_priv.0
+ *fill*         0x000803c5        0x3 
+ .sbss.boot.8   0x000803c8        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.sleepAt.9
+                0x000803cc        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.count.7  0x000803d0        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000803d2        0x2 
+ .sbss.g_adc_data_transfer_control_shadow
+                0x000803d4        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000803d6        0x2 
+ .sbss.adc_dma_chn
+                0x000803d8        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.g_channel_cnt
+                0x000803e0        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000803e2        0x2 
+ .sbss.ticks.0  0x000803e4        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.base.1   0x000803e8        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.consumed
+                0x000803ec        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.produced
+                0x000803f0        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.discarded
+                0x000803f4        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.arrivals
+                0x000803fc        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.pairing.lto_priv.0
+                0x00080404        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x00080404                pairing.lto_priv.0
+ *fill*         0x00080405        0x3 
+ .sbss.touchLevel
+                0x00080408        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008040a        0x2 
+ .sbss.started  0x0008040c        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.waiting  0x00080410        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080411        0x3 
+ .sbss.inFlight
+                0x00080414        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080415        0x3 
+ .sbss.ackReplies
+                0x00080418        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080419        0x3 
+ .sbss.ackAttempts
+                0x0008041c        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008041d        0x3 
+ .sbss.radioSeq.12
+                0x00080420        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080421        0x3 
+ .sbss.lastTxPoint.13
+                0x00080424        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.lastPair.14
+                0x00080428        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.lastT.15
+                0x0008042c        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008042e        0x2 
+ .sbss.lastY.16
+                0x00080430        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080432        0x2 
+ .sbss.lastX.17
+                0x00080434        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080436        0x2 
+ .sbss.connectedSince
+                0x00080438        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.touchReady
+                0x0008043c        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008043d        0x3 
+ .sbss.presses  0x00080440        0x6 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080446        0x2 
+ .sbss.localRead
+                0x00080448        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.adjust   0x0008044c        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.radioRead
+                0x00080450        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.txBusy   0x00080454        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080455        0x3 
+ .sbss.powerState
+                0x00080458        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080459        0x3 
+ .sbss.previousActivity.18
+                0x0008045c        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.activityScan
+                0x00080460        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.sampling
+                0x00080464        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080465        0x3 
+ .sbss.remoteODR
+                0x00080468        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080469        0x3 
+ .sbss.linked.lto_priv.0
+                0x0008046c        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x0008046c                linked.lto_priv.0
+ *fill*         0x0008046d        0x3 
+ .sbss.USBHS_DevEnumStatus
+                0x00080470        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x00080470                USBHS_DevEnumStatus
+ *fill*         0x00080471        0x3 
+ .sbss.adcScans
+                0x00080474        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.fallback
+                0x00080478        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080479        0x3 
+ .sbss.setting  0x0008047c        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008047d        0x3 
+ .sbss.imuId    0x00080480        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080481        0x3 
+ .sbss.imuPath  0x00080484        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080485        0x3 
+ .sbss.lastProbe
+                0x00080488        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.present  0x0008048c        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.lastSensor
+                0x00080490        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.acquired
+                0x00080494        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.burstBusy
+                0x00080498        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080499        0x3 
+ .sbss.activity
+                0x0008049c        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.ref.0    0x000804a0        0x6 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000804a6        0x2 
+ .sbss.lastGood
+                0x000804a8        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.spiSamples
+                0x000804ac        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.fault    0x000804b0        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.s_gspi_tx_dma_chn
+                0x000804b4        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000804b5        0x3 
+ .sbss.s_gspi_master_rx_dma_chn
+                0x000804b8        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000804b9        0x3 
+ .sbss.exception_mspi_error
+                0x000804bc        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000804bd        0x3 
+ .sbss.exception_mdcause
+                0x000804c0        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.exception_mcause
+                0x000804c4        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.exception_mstatus
+                0x000804c8        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.exception_mepc
+                0x000804cc        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.exception_mtval
+                0x000804d0        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .sbss.g_pm_status_info
+                0x000804d4        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x000804d4                g_pm_status_info
+ .sbss.g_mstatus_value
+                0x000804d8        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.g_mie_value
+                0x000804dc        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.g_irq_src1_value
+                0x000804e0        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.g_irq_src0_value
+                0x000804e4        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.g_wfi_disable_int
+                0x000804e8        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.g_pm_system_reboot_event
+                0x000804ec        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ *fill*         0x000804ed        0x3 
+ .sbss.g_areg_aon_3a
+                0x000804f0        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ *fill*         0x000804f1        0x3 
+ .sbss.g_areg_aon_35
+                0x000804f4        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ *fill*         0x000804f5        0x3 
+ .sbss.g_areg_aon_7f
+                0x000804f8        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ *fill*         0x000804f9        0x3 
+ .sbss.g_ain_scale_shadow
+                0x000804fc        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ *fill*         0x000804fe        0x2 
+ .sbss.g_adc_vref_fast_startup_shadow
+                0x00080500        0x2 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ *fill*         0x00080502        0x2 
+ .sbss.ackTime  0x00080504        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.windowStart
+                0x00080508        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.latched  0x0008050c        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ *fill*         0x0008050d        0x3 
+ .sbss.lastRelease.36
+                0x00080510        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.taps.37  0x00080514        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ *fill*         0x00080515        0x3 
+ .sbss.pressStart
+                0x00080518        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.wasDown  0x0008051c        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ *fill*         0x0008051d        0x3 
+ .sbss.edge.38  0x00080520        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.sample.39
+                0x00080524        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ *fill*         0x00080525        0x3 
+ .sbss.g_single_tong_freqoffset
+                0x00080528        0x1 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ *fill*         0x00080529        0x3 
+ .sbss.i_first  0x0008052c        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.q_first  0x00080534        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.rf_adc_iq
+                0x0008053c        0x4 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .sbss.q_final  0x00080540        0x8 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ *(.scommon .scommon.*)
+
+.bss            0x00080550     0x47a8 load address 0x200103b0
+ *(.dynbss)
+ *(.bss .bss.* .gnu.linkonce.b.*)
+ .bss.filtered.17
+                0x00080550       0x10 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.memo.19   0x00080560       0x28 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.sum.23    0x00080588       0x18 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.frequency.30
+                0x000805a0       0x30 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.pressed   0x000805d0       0xc0 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.workTime  0x00080690       0x24 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.wheels    0x000806b4       0x58 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.state     0x0008070c       0x3e /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x0008074a        0x2 
+ .bss.cfg.33.lto_priv.0
+                0x0008074c       0x20 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x0008074c                cfg.33.lto_priv.0
+ .bss.wire      0x0008076c      0x200 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.opAux     0x0008096c       0x40 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.cursor    0x000809ac       0x14 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.residual.13
+                0x000809c0       0x10 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.plans     0x000809d0      0x4c0 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.readTime  0x00080e90       0x48 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.telemetry
+                0x00080ed8       0x50 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.gyroStats
+                0x00080f28        0xc /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.HID_Report_Buffer
+                0x00080f34       0x40 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.opDev     0x00080f74       0x12 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00080f86        0x2 
+ .bss.opOther   0x00080f88       0x50 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.opCfg     0x00080fd8       0x50 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.USBHS_EP2_Tx_Buf
+                0x00081028       0x40 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.curveVersion
+                0x00081068       0x20 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.stage     0x00081088       0x80 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.wheelRevision
+                0x00081108       0x40 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.buf.43    0x00081148       0x60 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.response  0x000811a8      0x100 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.out       0x000812a8       0x40 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.gapMax    0x000812e8        0xc /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.longGap   0x000812f4        0xc /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.lastEvent
+                0x00081300        0xc /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.ep0       0x0008130c       0x40 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.g_flash_handler
+                0x0008134c       0x80 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.tmp       0x000813cc      0xf58 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x00082324        0xc 
+ .bss.rx        0x00082330      0x480 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.chain     0x000827b0       0x28 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.bank      0x000827d8       0x30 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.slots     0x00082808      0xfc0 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ *fill*         0x000837c8        0x8 
+ .bss.tx.lto_priv.0
+                0x000837d0       0x80 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x000837d0                tx.lto_priv.0
+ .bss.TxBuf     0x00083850       0x80 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.samples   0x000838d0      0x300 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.db.lto_priv.0
+                0x00083bd0      0xf58 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x00083bd0                db.lto_priv.0
+ .bss.records   0x00084b28       0xc0 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.doepdma_buf
+                0x00084be8       0x48 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.out_dma_desc
+                0x00084c30       0x24 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.diepdma_buf
+                0x00084c54       0x48 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.xfer_status
+                0x00084c9c       0x24 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.in_dma_desc
+                0x00084cc0       0x24 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .bss.g_slave_base_addr
+                0x00084ce4       0x10 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                0x00084ce4                g_slave_base_addr
+ *(COMMON)
+                0x00084cf8                . = ALIGN (0x8)
+ *fill*         0x00084cf4        0x4 
+                0x00084cf8                PROVIDE (_BSS_VMA_END = (((. + 0x3) / 0x4) * 0x4))
+
+.sdk_version    0x00084cf8       0x1d load address 0x2000ffc2
+ *(.sdk_version)
+ .sdk_version   0x00084cf8       0x1d /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+                0x0000ffdf                PROVIDE (BIN_SIZE = ((LOADADDR (.sdk_version) + SIZEOF (.sdk_version)) - BIN_BEGIN))
+                0x00400000                PROVIDE (NVM_BIN_END = (LOADADDR (.nvm_rwdata_copy) + SIZEOF (.nvm_rwdata_copy)))
+                0x00000000                PROVIDE (NVM_BIN_SIZE = (NVM_BIN_END - NVM_BIN_BEGIN))
+                0x00080000                PROVIDE (NVM_SIZE = 0x80000)
+                0x00084d18                . = ALIGN (0x8)
+                0x00084d18                _end = .
+                [!provide]                        PROVIDE (end = .)
+                0x00098000                PROVIDE (_STACK_TOP = (0x80000 + (0x8000 * __D25F_DRAM_SIZE)))
+                0x00100000                PROVIDE (FLASH_SIZE = 0x100000)
+                0x00084cf8                PROVIDE (_DLM_USE_SIZE = _BSS_VMA_END)
+                0x00000001                ASSERT ((NVM_BIN_SIZE <= NVM_SIZE), NVM BIN FILE OVERFLOW)
+                0x00000001                ASSERT ((BIN_SIZE <= FLASH_SIZE), BIN FILE OVERFLOW)
+                0x00000001                ASSERT ((_ILM_USE_SIZE <= (0x8000 * __D25F_IRAM_SIZE)), IRAM OVERFLOW)
+                0x00000000                _PROJECT_USES_FLASH_WRITE_AC = DEFINED (FLASH_WRITE_AC_ADDR)
+                0xffffffff                PROVIDE (FLASH_WRITE_AC_ADDR = 0xffffffff)
+                0x00000001                ASSERT (((_PROJECT_USES_FLASH_WRITE_AC == 0x0) || (_ILM_USE_END <= FLASH_WRITE_AC_ADDR)), FLASH WRITE AC WINDOW OVERLAP WITH RAMCODE)
+                0x00000001                ASSERT (((_PROJECT_USES_FLASH_WRITE_AC == 0x0) || ((FLASH_WRITE_AC_ADDR + 0x1000) <= (0x8000 * __D25F_IRAM_SIZE))), FLASH WRITE AC WINDOW OUT OF IRAM)
+                0x00000001                ASSERT ((_DLM_USE_SIZE <= (_STACK_TOP - 0x258)), DRAM OVERFLOW)
+OUTPUT(PadLeft.elf elf32-littleriscv)
+
+.riscv.attributes
+                0x00000000       0x40
+ .riscv.attributes
+                0x00000000       0x3c s0.o
+ .riscv.attributes
+                0x0000003c       0x40 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+ .riscv.attributes
+                0x0000007c       0x40 /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
+ .riscv.attributes
+                0x000000bc       0x38 /cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libc.a(memcmp.S.o)
+ .riscv.attributes
+                0x000000f4       0x38 /cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libc.a(memcpy.S.o)
+ .riscv.attributes
+                0x0000012c       0x38 /cygdrive/c/Users/ADMIN/AppData/Local/OnePadTools/TL3228X-gcc12/toolchains/nds32le-elf-mculib-v5f/bin/../lib/gcc/riscv32-elf/12.2.0/../../../../riscv32-elf/lib/mext-dsp/libc.a(memset.S.o)
+
+.comment        0x00000000       0x3a
+ .comment       0x00000000       0x3a /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans0.ltrans.o
+                                         0x3b (size before relaxing)
+ .comment       0x0000003a       0x3b /cygdrive/c/Users/ADMIN/AppData/Local/Temp/ccWGTV08.ltrans1.ltrans.o
