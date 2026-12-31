@@ -94,11 +94,24 @@ function stickCurveEditor(opts,sample){
  svg.onlostpointercapture=svg.onpointercancel=svg.onpointerup=()=>{drag=null;render()};
  render()
 }
+// Firmware stores centers as bytes and expands them to center * 16 in the ADC domain.
+function stickShift(){
+ const shift=(window.opParams?.[8]>>4)&7;
+ return shift<=4&&(!device||window.sampleCap)?shift:0
+}
+function stickReading(v,axis){
+ const shift=stickShift(),fine=window.adcLive?.[2*side+axis];
+ // Report 2 carries the low bits at a slower rate than the live input report.
+ if(shift&&device&&fine!=null&&performance.now()-adcTime<650&&(fine>>4)===v)
+   return fine>>(4-shift);
+ return v<<shift
+}
+let adcTime=0;
 function centerEditor(parent){
  const axes=[10,11].map(k=>parent.querySelector('[data-k="'+k+'"]'));
  const box=document.createElement('div');box.id='fineCenter';
  axes[0].parentNode.before(box);axes.forEach(el=>el.parentNode.hidden=true);
- box.innerHTML='<div class="scope"><i></i></div><div><b>中心微调</b><p></p><small></small></div>';
+ box.innerHTML='<div class="scope"><i></i></div><div class="centerValues"><b>中心微调</b><span></span><p></p><small></small></div>';
  const scope=box.firstChild,dot=scope.firstChild;
  for(const [label,k,d,name] of [['▲',1,-1,'上'],['▶',0,1,'右'],['▼',1,1,'下'],['◀',0,-1,'左']]){
    const b=document.createElement('button');b.textContent=label;b.ariaLabel='中心向'+name+'微调';
@@ -108,11 +121,14 @@ function centerEditor(parent){
    };scope.append(b)
  }
  box.update=r=>{
-   const [x,y]=axes.map(el=>+el.value);
+   const shift=stickShift();
+   const [x,y]=axes.map(el=>+el.value<<shift);
+   const rx=stickReading(r.x,0),ry=stickReading(r.y,1);
+   box.querySelector('span').textContent=(8+shift)+' bit · 步进 '+(1<<shift);
    box.querySelector('p').textContent='X '+x+'　Y '+y;
-   box.querySelector('small').textContent=r.live?'实时 X '+r.x+'　Y '+r.y:'等待摇杆输入';
+   box.querySelector('small').textContent=r.live?'实时 X '+rx+'　Y '+ry:'等待摇杆输入';
    dot.hidden=!r.live;
-   const dx=r.x-x,dy=r.y-y,f=46/Math.max(12,Math.hypot(dx,dy));
+   const dx=rx-x,dy=ry-y,f=46/Math.max(12<<shift,Math.hypot(dx,dy));
    dot.style.left=50+dx*f+'%';dot.style.top=50+dy*f+'%'
  };
  box.update(raw[side])
@@ -176,7 +192,7 @@ function draw(){
  const v=preview(r,cfg[side])[2];$('trigBar').value=v;
  $('trigNow').textContent=!r.live?'等待输入':(cfg[side][14]&2)&&!r.analog?'未收到 PB6 数据':'原始值 '+r.t+'　行程 '+Math.round(v/2.55)+'%';
  }
- if($('raw'))$('raw').textContent=r.live?'原始值　X '+r.x+'　Y '+r.y+'　扳机 '+r.t:'等待手柄输入';
+ if($('raw'))$('raw').textContent=r.live?'原始值　X '+stickReading(r.x,0)+'　Y '+stickReading(r.y,1)+'　扳机 '+r.t:'等待手柄输入';
  if(tab===3)document.querySelectorAll('.imu output').forEach((o,i)=>o.value=r.imu?(corrected(r,side).v[i]/(i<3?4096:32.8)).toFixed(2)+(i<3?' g':' °/s'):'—')
 }
 const sections=['摇杆调校','按键映射','扳机行程','六轴体感'];
@@ -222,7 +238,7 @@ function groupStick(){
  const mode=$('shapeMode');
  if(mode)mode.closest('.line').after(gain);
  group('输出与外圈映射',[mappings]);
- group('方向与中心微调',[direction,center,$('cal')]);
+ group('方向与中心微调',[direction,center]);
 }
 function edit(){
  window.gyroRefresh?.();
@@ -238,7 +254,7 @@ function edit(){
  triggerPanel(p),
  (!device||window.gyroCap)?'':range(15,'体感增益',0,100)+'<p class="muted">设为 0 关闭。小幅增加后观察摇杆预览。</p>'
  ];
- $('editor').innerHTML='<div class="fields">'+fields[tab]+'</div><div class="row"><code id="raw"></code>'+(tab===0?'<button id="cal">采集当前中心</button>':tab===2?'':'')+'</div>'+(tab===3?'<div class="imu">'+['AX','AY','AZ','GX','GY','GZ'].map(n=>'<div>'+n+'<output></output></div>').join('')+'</div>':'');
+ $('editor').innerHTML='<div class="fields">'+fields[tab]+'</div><div class="row"><code id="raw"></code></div>'+(tab===3?'<div class="imu">'+['AX','AY','AZ','GX','GY','GZ'].map(n=>'<div>'+n+'<output></output></div>').join('')+'</div>':'');
  if(tab===0){
    const fields=$('editor').firstElementChild;
    window.sampleOptions?.(fields,false);shapeEditor(fields,p);centerEditor(fields);
@@ -252,12 +268,6 @@ function edit(){
  if(k===14){p[k]=(p[k]&2)|v;changed();return}
  el.value=p[k]=v;if(el.nextElementSibling)el.nextElementSibling.value=v+([7,8].includes(k)?'%':'');changed()
  });
- for(const id of ['cal','lo','hi'])if($(id))$(id).onclick=()=>{
- const r=raw[side];if(!r.live||sim)return notice('请连接真实手柄后采集。',true);
- const next=cfg.map(a=>a.slice());
- if(id==='cal')next[side].splice(10,2,r.x,r.y);else next[side][id==='lo'?12:13]=r.t;
- try{cfg=validate(next);edit();changed()}catch(e){notice('采集超出范围，请检查摇杆中心或扳机方向。',true)}
- };
  draw()
 }
 function changed(){window.syncEdit?.();draw()}
@@ -283,7 +293,12 @@ async function feature(d,id){
  return a
 }
 async function readConfig(d){
- const a=await feature(d,2);if(a[47]>=14&&device===d)window.adcLive=[35,37,39,41].map(k=>a[k]+256*a[k+1]);return validate([Array.from(a.slice(3,19)),Array.from(a.slice(19,35))])
+ const a=await feature(d,2);
+ if(a[47]>=14&&device===d){
+   window.adcLive=[35,37,39,41].map(k=>a[k]+256*a[k+1]);
+   adcTime=performance.now()
+ }
+ return validate([Array.from(a.slice(3,19)),Array.from(a.slice(19,35))])
 }
 function decode(a){
  const v=new DataView(a.buffer,a.byteOffset,a.length);

@@ -191,7 +191,8 @@ window.sampleOptions=(parent,gyro)=>{
  sel.onchange=()=>{
   opParams[8]=gyro?((opParams[8]&240)|+sel.value):((opParams[8]&143)|(+sel.value<<4));
   document.querySelectorAll('[data-sampling="'+sel.dataset.sampling+'"]').forEach(el=>el.value=sel.value);
-  window.syncEdit()
+  window.syncEdit();
+  if(!gyro)draw()
  };
  row.append(sel);parent.append(row)
 };
@@ -606,30 +607,68 @@ start();
  const modal=document.createElement('dialog');
  modal.id='keyPicker';
  modal.setAttribute('aria-labelledby','pickTitle');
- modal.innerHTML='<div class="row"><strong id="pickTitle"></strong><button class="push" aria-label="关闭">✕</button></div><div class="pickTabs"></div><div class="pickBoard"></div><div class="row pickFoot"></div>';
+ modal.innerHTML='<div class="row"><strong id="pickTitle"></strong><small id="pickCount"></small><button class="push" aria-label="关闭">✕</button></div><div class="pickSlots"></div><div class="pickTabs"></div><div class="pickBoard"></div><div class="row pickFoot"></div>';
  document.body.append(modal);
- const close=modal.querySelector('button'),[,tabs,board,foot]=modal.children;
+ const close=modal.querySelector('button'),[,slots,tabs,board,foot]=modal.children;
  close.onclick=()=>modal.close();
- let source;
+ let source,group,values,active;
  const names=window.motionActions;
  const title=n=>(names[n]||'沿用').replace(/^\d+ · /,'');
  function button(parent,label,click){
    const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=click;parent.append(b);return b
  }
- function key(parent,n,label){
-   const b=button(parent,label||title(n),()=>{
+ function mark(b){
+   const selected=values.includes(+b.dataset.code);
+   b.classList.toggle('chosen',selected);
+   b.setAttribute('aria-pressed',selected)
+ }
+ function paint(){
+   const count=values.filter(Boolean).length;
+   $('pickCount').textContent=count+' / 3';
+   [...slots.children].forEach((slot,i)=>{
+     const [select,remove]=slot.children;
+     const label=values[i]?title(values[i]):'待选择';
+     select.lastChild.textContent=label;select.ariaLabel='输出 '+(i+1)+' · '+label;
+     select.setAttribute('aria-pressed',active===i);
+     slot.classList.toggle('empty',!values[i]);
+     remove.hidden=!values[i]
+   });
+   $('pickHint').textContent=active<0?'已选满，点上方输出位可替换。':'连续点选可组合按键，再点一次可移除。';
+   modal.querySelectorAll('button[data-code]').forEach(mark)
+ }
+ function removeAt(i){
+   values[i]=0;active=i;paint()
+ }
+ function choose(n){
+   if(!group){
      modal.close();
      if(!source.isConnected||source.disabled)return;
-     source.value=n;source.dispatchEvent(new Event('change',{bubbles:true}))
-   });
+     source.value=n;source.dispatchEvent(new Event('change',{bubbles:true}));return
+   }
+   const existing=values.indexOf(n);
+   if(existing>=0)return removeAt(existing);
+   // Only output 1 supports the firmware's inherited base mapping.
+   if(n===255)active=0;
+   if(active<0){
+     $('pickHint').textContent='最多 3 个输出，请先点上方要替换的按键。';return
+   }
+   values[active]=n;
+   active=values.indexOf(0);
+   paint()
+ }
+ function key(parent,n,label){
+   const b=button(parent,label||title(n),()=>choose(n));
    b.dataset.code=n;b.title=title(n);b.ariaLabel=b.title;
-   b.classList.toggle('chosen',+source.value===n);return b
+   mark(b);return b
  }
  function draw(i){
    [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
    foot.querySelector('.altKey')?.remove();
-   if(i===1)key(foot,82,'ISO #').classList.add('altKey');
-   if(i===0){const hint=document.createElement('small');hint.className='altKey';hint.textContent=canCurve()?'LT / RT 按下输出满行程，松开恢复实体输入。':'扳机映射需要 V1.11 固件。';foot.append(hint)}
+   if(i===1){
+     const iso=key(foot,82,'ISO #');iso.classList.add('altKey');
+     if(group)$('pickHint').before(iso)
+   }
+   if(i===0&&(!group||!canCurve())){const hint=document.createElement('small');hint.className='altKey';hint.textContent=canCurve()?'LT / RT 按下输出满行程，松开恢复实体输入。':'扳机映射需要 V1.11 固件。';foot.prepend(hint)}
    board.replaceChildren();board.dataset.view=i;
    const shape=document.createElement('div');board.append(shape);
    if(i===0){
@@ -637,7 +676,7 @@ start();
      shape.innerHTML='<svg viewBox="0 0 600 320"><path fill="#17364e" d="M150 26H450Q534 26 550 109L580 258C592 326 525 332 493 296L415 268H185L107 296C75 332 8 326 20 258L50 109Q66 26 150 26"/></svg>';
      for(const [x,label] of [[23,'LT / L2'],[77,'RT / R2']]){
        const allowed=!!source.querySelector('[value="18"]')&&canCurve();
-       const b=allowed?key(shape,x===23?17:18,label):button(shape,label,null);b.disabled=!allowed;b.className='wide';b.style.left=x+'%';b.style.top='-5%';
+       const b=allowed?key(shape,x===23?17:18,label):button(shape,label,null);b.disabled=!allowed;b.classList.add('wide');b.style.left=x+'%';b.style.top='-5%';
        if(!allowed)b.title='请使用 V1.11 高级映射'
      }
      for(const [n,x,y,label] of [[6,23,8],[14,77,8],[1,23,34],[9,66,61],[7,50,25,'Home'],[8,41,37,'View'],[16,59,37,'Menu'],[15,50,49,'Share'],[2,34,48],[3,34,74],[4,27,61],[5,41,61],[10,79,47,'A'],[11,86,34,'B'],[12,72,34,'X'],[13,79,21,'Y']]){
@@ -678,15 +717,43 @@ start();
      for(const [n,label] of [[160,'左键'],[161,'右键'],[170,'↑'],[162,'中键'],[171,'↓'],[164,'前进'],[163,'后退']])key(shape,n,label)
    }
  }
+ function prepareOutputs(){
+   $('pickTitle').textContent=group.dataset.outputs+' · 组合输出';
+   const fields=[...group.querySelectorAll('select[data-output]')];
+   values=fields.map(el=>+el.value);active=fields.indexOf(source);
+   fields.forEach((el,i)=>{
+     const slot=document.createElement('div');slots.append(slot);
+     const select=button(slot,'',()=>{active=i;paint()});
+     select.innerHTML='<small>0'+(i+1)+'</small><span></span>';
+     const remove=button(slot,'×',()=>{removeAt(i);select.focus()});
+     remove.ariaLabel='移除输出 '+(i+1)
+   });
+   button(foot,'清空',()=>{values.fill(0);active=0;paint()});
+   if(fields[0].querySelector('[value="255"]'))key(foot,255);
+   const hint=document.createElement('small');hint.id='pickHint';
+   hint.setAttribute('role','status');foot.append(hint);
+   button(foot,'取消',()=>modal.close()).className='push';
+   button(foot,'完成',()=>{
+     modal.close();
+     if(!group.isConnected||fields.some(s=>s.disabled))return;
+     if(fields.some((s,i)=>+s.value!==values[i]))group.applyOutputs(values)
+   }).className='primary';
+   paint()
+ }
  function open(s){
-   source=s;tabs.replaceChildren();foot.replaceChildren();
-   modal.querySelector('strong').textContent=s.ariaLabel||s.parentNode.firstChild.textContent||'选择按键';
+   source=s;tabs.replaceChildren();foot.replaceChildren();slots.replaceChildren();
+   group=s.closest('[data-outputs]');slots.hidden=$('pickCount').hidden=!group;
+   if(group)prepareOutputs();
+   else{
+     values=[+s.value];
+     $('pickTitle').textContent=s.ariaLabel||s.parentNode.firstChild.textContent||'选择按键';
+     foot.append('当前 · '+title(+s.value));
+     key(foot,0,'清除').style.marginLeft='auto';
+     if(s.querySelector('[value="255"]'))key(foot,255)
+   }
    const full=s.options.length>19;
    (full?['手柄','键盘','鼠标']:['手柄']).forEach((name,i)=>button(tabs,name,()=>draw(i)));
-   foot.append('当前 · '+title(+s.value));
-   key(foot,0,'清除').style.marginLeft='auto';
-   if(s.querySelector('[value="255"]'))key(foot,255);
-   draw(!full||+s.value===255||+s.value<36?0:+s.value<160?1:2);modal.showModal()
+   draw(!full||+s.value===255||+s.value<36?0:+s.value<160?1:2);modal.showModal();modal.scrollTop=0
  }
  function bind(s){
    if(s.hidden||!s.matches('#matrix select,.touchAction select,.wheelGroup select[data-code],.stickMapping select,#route17,#route18,#route19,#route20,.basicKeys select'))return;
@@ -700,7 +767,7 @@ start();
        if(hz){const wrap=document.createElement('div');wrap.className='repeatHz';hz.before(wrap);wrap.append(hz,'Hz');hz.ariaLabel=hz.title}
      }
    }
-   sync();s.hidden=true;s.after(b);s.addEventListener('change',sync);
+   sync();s.hidden=true;s.after(b);s.addEventListener('change',sync);s.addEventListener('input',sync);
    b.onclick=e=>{e.preventDefault();e.stopPropagation();open(s)}
  }
  document.querySelectorAll('#panel select').forEach(bind);

@@ -39,7 +39,7 @@
    const radius=Math.min(100,Math.hypot(x,y)*100/128);
    const dot=$('stickLive').querySelector('b');
    dot.style.left=r.x/2.55+'%';dot.style.top=r.y/2.55+'%';
-   $('extent').textContent=r.live?r.x+' / '+r.y+' · '+Math.round(radius)+'%':'等待输入';
+   $('extent').textContent=r.live?stickReading(r.x,0)+' / '+stickReading(r.y,1)+' · '+Math.round(radius)+'%':'等待输入';
    if($('stickRing')){
      const lo=+$('ringStart').value,hi=+$('ringEnd').value;
      const hit=r.live&&lo>0&&radius>=lo&&radius<=hi;

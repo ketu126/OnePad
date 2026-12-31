@@ -1,5 +1,14 @@
 (()=>{
 const original=['摇杆下压','上 / A','下 / B','左 / X','右 / Y','肩键','L4 / R4','Home / Menu','View / Share','L5 / R5','滚轮按下','滚轮上','滚轮下','扳机过半','摇杆 ↑','摇杆 ↗','摇杆 →','摇杆 ↘','摇杆 ↓','摇杆 ↙','摇杆 ←','摇杆 ↖','摇杆外圈'];
+// Display in controller order. Firmware slot 10 is reserved for touch settings.
+const buttonOrder=[1,2,3,4, 5,13,0,6,9, 7,8, 11,12];
+function sortInputs(select){
+ const options=[...select.options],value=select.value;
+ // FN and wheel triggers use one-based input IDs. Keep 0 for off.
+ options[11].disabled=options[11].hidden=true;
+ select.append(...buttonOrder.map(k=>options[k+1]),...options.slice(15));
+ select.value=value
+}
 const actions={0:'无',150:'左 Ctrl',151:'左 Shift',152:'左 Alt',153:'左 Win',154:'右 Ctrl',155:'右 Shift',156:'右 Alt',157:'右 Win',160:'鼠标左键',161:'鼠标右键',162:'鼠标中键',163:'鼠标后退',164:'鼠标前进',170:'滚轮上',171:'滚轮下'};
 actions[17]='LT / L2';actions[18]='RT / R2';
 const labels=['L3','↑','↓','←','→','L1','Home / PS','View / Share','R3','A / ×','B / ○','X / □','Y / △','R1','Share / 触摸板','Menu / Options'];
@@ -46,10 +55,20 @@ window.gyroBank=i=>active[i]+1;
 function field(parent,row,a,k,opts,max){
  const el=document.createElement(opts?'select':'input');
  if(opts)el.innerHTML=choices(opts);else{el.type='number';el.min=0;el.max=max}
- if(k===98&&el.options[11])el.options[11].disabled=true;
  el.value=a[k];el.onchange=()=>{a[k]=Math.max(0,Math.min(max||255,Math.round(+el.value)));el.value=a[k];syncEdit()};
  if(!opts)el.oninput=()=>{if(el.value!==''&&el.validity.valid)el.onchange()};
  row.append(el);parent.append(row);return el
+}
+// Commit an entire chord before saving. Wheel saves rebuild the editor.
+function outputGroup(group,label,data,offset,save=syncEdit){
+ group.dataset.outputs=label;
+ group.applyOutputs=values=>{
+   data.set(values,offset);
+   group.querySelectorAll('select[data-output]').forEach((s,i)=>{
+     s.value=values[i];s.dispatchEvent(new Event('input'))
+   });
+   save()
+ }
 }
 function directionDial(container){
  const rows=[...container.children],count=rows.length,step=2*Math.PI/count;
@@ -73,7 +92,7 @@ function directionDial(container){
      group.lastChild.textContent=short.length>5?short.slice(0,4)+'…':short;
      group.setAttribute('aria-label',row.ariaLabel+' · '+name)
    };
-   sync();s.addEventListener('change',sync);
+   sync();s.addEventListener('change',sync);s.addEventListener('input',sync);
    group.onclick=()=>{choose(row);row.querySelector('.keyPick')?.click()};
    group.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();group.onclick()}}
  });
@@ -89,8 +108,10 @@ function stickMapping(parent,p,k){
    const label=document.createElement('label');
    label.textContent=j===3?'连发 Hz':'输出 '+(j+1);
    const el=field(group,label,p,4*k+j,j===3?null:actions,j===3?30:255);
+   if(j<3)el.dataset.output=j;
    el.ariaLabel=original[k]+' '+label.firstChild.textContent
  }
+ outputGroup(group,original[k],p,4*k);
  parent.append(group)
 }
 window.stickOutputEditor=(parent,i)=>{
@@ -190,7 +211,7 @@ function wheelEditor(){
  function line(label,k,items,min,max,unit=''){
    const row=document.createElement('label');row.className='line';row.textContent=label;
    const s=document.createElement(items?'select':'input');s.ariaLabel=label;if(items===actions)s.dataset.code='1';
-   if(items){s.innerHTML=choices(items);if(items===triggers){s.options[11].disabled=true;if(k===7){s.options[0].disabled=true;s.options[w[0]].disabled=true}}}
+   if(items){s.innerHTML=choices(items);if(items===triggers){if(k===7){s.options[0].disabled=true;s.options[w[0]].disabled=true}sortInputs(s)}}
    else{s.type='range';s.min=min;s.max=max}
    s.value=w[k];row.append(s);box.append(row);
    if(!items){const o=document.createElement('output');o.value=w[k]+unit;row.append(o);s.oninput=()=>o.value=s.value+unit}
@@ -209,7 +230,11 @@ function wheelEditor(){
  if(w[6]===2)line('确认键',7,triggers);
  const group=document.createElement('section');group.className='wheelGroup';
  group.innerHTML='<b>第 '+(sectorIndex+1)+' 区 · 同时输出</b>';box.append(group);
- for(let j=0;j<3;j++)group.append(line('输出 '+(j+1),16+sectorIndex*3+j,actions));
+ for(let j=0;j<3;j++){
+   const row=line('输出 '+(j+1),16+sectorIndex*3+j,actions);
+   row.querySelector('select').dataset.output=j;group.append(row)
+ }
+ outputGroup(group,'轮盘 '+(wheelSlot+1)+' · 第 '+(sectorIndex+1)+' 区',w,16+sectorIndex*3,commit);
  group.append(line('标记',64+sectorIndex,glyphs.map(v=>v||'按键名称')));
  line('中心取消区',4,null,0,50,'%');line('停留时间',10,null,0,200,' ms');
  if(w[2]){
@@ -259,7 +284,9 @@ function render(){
  $('bank').value=active[hand()];$('duplicate').disabled=!(id&1);
  $('options').innerHTML='';$('matrix').innerHTML='';
  for(const [title,a,k,opts,max] of [['FN 键（两层共用）',main,98,['关闭',...list.slice(0,14),...(touch?['触摸 T1','触摸 T2']:[])]],['FN 方式',main,99,['按住进入','松开切换']]]){
-  const row=document.createElement('label');row.className='line';row.textContent=title;field($('options'),row,a,k,opts,max)
+  const row=document.createElement('label');row.className='line';row.textContent=title;
+  const select=field($('options'),row,a,k,opts,max);
+  if(k===98)sortInputs(select)
  }
  const area=$('touchOptions');
  area.replaceChildren();window.drawTouch=null;
@@ -293,13 +320,19 @@ function render(){
     })
    };window.drawTouch()
  }
- list.slice(0,14).forEach((title,k)=>{
-  if(k===10)return;const row=document.createElement('label');const caption=document.createElement('span');row.dataset.button=k;caption.textContent=names[hand()][k];
+ for(const k of buttonOrder){
+  const title=list[k],row=document.createElement('label'),caption=document.createElement('span');
+  row.dataset.button=k;caption.textContent=names[hand()][k];
+  if([5,7,11].includes(k))row.classList.add('groupStart');
   const pin=document.createElement('small');pin.className='pin';pin.textContent=pins[k];caption.append(pin);
   caption.style.gridColumn='1/-1';row.append(caption);
-  for(let j=0;j<3;j++)field($('matrix'),row,p,4*k+j,k<7&&!j?{...actions,255:'沿用'}:actions).ariaLabel=title+' 输出 '+(j+1);
-  field($('matrix'),row,p,4*k+3,null,30).title='连发 Hz'
- })
+  for(let j=0;j<3;j++){
+    const el=field($('matrix'),row,p,4*k+j,k<7&&!j?{...actions,255:'沿用'}:actions);
+    el.ariaLabel=title+' 输出 '+(j+1);el.dataset.output=j
+  }
+  field($('matrix'),row,p,4*k+3,null,30).title='连发 Hz';
+  outputGroup(row,(hand()?'右手柄':'左手柄')+' · '+names[hand()][k],p,4*k)
+ }
 }
 $('hand').onchange=$('layer').onchange=render;
 // FN bytes 104..119 hold the dormant basic profile. The running bank uses

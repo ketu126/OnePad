@@ -194,6 +194,8 @@ details[open]>summary{color:var(--lime)}
 #options{margin:12px 0}
 #matrix>label{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(65px,18%);gap:6px;align-items:stretch;padding:12px 0;border-bottom:1px solid var(--line);transition:background .25s}
 #matrix>label.selected,#matrix>label:focus-within{background:var(--soft)}
+#matrix>label:has(+.groupStart){border-bottom-color:transparent}
+#matrix>label.groupStart{margin-top:4px;border-top:1px solid #42484e}
 #matrix>label>span{font:600 13px var(--mono);margin:0 0 4px}
 #matrix input{padding:5px 3px;font:13px var(--mono);flex:1}
 .keyPick{padding:8px 5px;font-size:12px;overflow-wrap:anywhere;line-height:1.25;max-width:65%}
@@ -242,6 +244,9 @@ details[open]>summary{color:var(--lime)}
 .directionDial g text:first-of-type{font-size:17px}
 #fineCenter{display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap}
 #fineCenter .scope{margin:30px}
+.centerValues{min-width:175px;font-variant-numeric:tabular-nums}
+.centerValues span{margin-left:10px;font-size:12px;color:var(--sub)}
+.centerValues p{font:600 17px var(--mono);color:var(--lime);margin:10px 0 7px}
 #fineCenter button{position:absolute;width:30px;height:30px;padding:0;border:0;background:transparent;color:var(--lime);transform:translate(-50%,-50%);top:50%;left:50%}
 #fineCenter button:nth-of-type(1){top:-15px}
 #fineCenter button:nth-of-type(2){left:calc(100% + 15px)}
@@ -310,6 +315,20 @@ dialog[open]{animation:appear .24s var(--ease)}
 #profileDialog .row{justify-content:flex-end}
 #keyPicker{width:min(860px,96vw);padding:clamp(10px,2vw,24px)}
 #pickTitle{font-size:16px}
+#pickCount{font:600 12px var(--mono);color:var(--lime)}
+.pickSlots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
+.pickSlots>div{display:flex;background:var(--bg);border:1px solid #363d43;border-radius:9px;transition:background .2s,border-color .2s}
+.pickSlots>div:has([aria-pressed=true]){border-color:var(--lime);background:var(--soft)}
+#keyPicker .pickSlots button{background:none;border:0;min-height:42px;color:var(--ink)}
+#keyPicker .pickSlots button:first-child{flex:1;justify-content:start;gap:12px}
+#keyPicker .pickSlots button+button{font:18px/1 var(--mono);color:var(--sub)}
+#keyPicker .pickSlots button:hover,#keyPicker .pickSlots button[aria-pressed=true] small{color:var(--lime)}
+.pickSlots small{font:600 12px var(--mono)}
+.pickSlots span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pickSlots .empty span{color:var(--muted)}
+.pickFoot .primary{min-width:80px}
+.pickFoot button:not(.primary){color:var(--ink)}
+.pickFoot #pickHint{flex:1;min-width:160px;text-align:center}
 .pickTabs{margin:12px auto;width:fit-content}
 .pickTabs button{padding:8px 22px}
 .pickBoard{background:var(--bg);border-radius:12px;padding:15px 1%;display:grid;place-items:center;min-height:min(350px,60vw)}
@@ -318,7 +337,7 @@ dialog[open]{animation:appear .24s var(--ease)}
 .padShape svg{width:100%;filter:drop-shadow(0 5px 0 #050506)}
 #keyPicker .padShape button{position:absolute;transform:translate(-50%,-50%);width:6.6%;aspect-ratio:1;border-radius:50%;font:bold 2.5cqw system-ui;padding:0;box-shadow:0 3px #091f30}
 #keyPicker .padShape .wide{width:16%;aspect-ratio:3;border-radius:3cqw;font-size:2.25cqw}
-#keyPicker .padShape .thumb{width:14%;border:1cqw solid #bafd44;background:#343b42;color:white}
+#keyPicker .padShape .thumb{width:14%;border:1cqw solid #67717c;background:#343b42;color:white}
 
 #keyPicker:has(.keyboardShape){width:min(1100px,97vw)}
 .keyboardShape{display:grid;grid-template-columns:15fr 3fr 4fr;gap:1.2%;width:100%;container-type:inline-size}
@@ -327,8 +346,7 @@ dialog[open]{animation:appear .24s var(--ease)}
 .keyboardShape section .numberGrid{display:grid;grid-area:2/1/7/2;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);gap:.5cqw .3cqw}
 #keyPicker .keyboardShape button,.keyboardShape span{flex:1 1 0;min-width:0;padding:0;font:bold 1.18cqw system-ui;border-radius:.6cqw;box-shadow:0 .22cqw #08090a}
 .keyboardShape span{box-shadow:none}
-#keyPicker .keyboardShape section div:first-child button{background:#32383e}
-#keyPicker .keyboardShape button:is(:hover,.chosen,:focus-visible){background:var(--lime)!important;color:#121410}
+#keyPicker .keyboardShape section div:first-child button:not(.chosen){background:#32383e}
 .padShape{margin-top:42px}
 #keyPicker .padShape button:disabled{background:#26282a;color:#777f87;opacity:1;cursor:not-allowed}
 .pickFoot .altKey{color:#88949c}
@@ -347,9 +365,20 @@ dialog[open]{animation:appear .24s var(--ease)}
 .mouseShape :is([data-code="170"],[data-code="162"],[data-code="171"]){left:74px;width:34px;height:36px;top:14px}
 #keyPicker [data-code="162"]{top:54px}
 #keyPicker [data-code="171"]{top:94px}
-#keyPicker button:is(.chosen,:hover,:focus-visible){background:var(--lime);color:#161910;border-color:var(--lime)}
+#keyPicker button.chosen,#keyPicker .pickBoard button.chosen{background:var(--lime);color:#161910;border-color:var(--lime)}
+#keyPicker .pickBoard button:not(.chosen):not(:disabled):hover{background:#515960;color:white;border-color:var(--lime)}
 #keyPicker .padShape path{fill:#3b4149;stroke:#666e76}
 #keyPicker .padShape button:active{transform:translate(-50%,-50%) scale(.95)}
+@media(max-width:640px){
+ .pickSlots,.pickFoot{gap:5px}
+ #keyPicker .pickSlots button:first-child{display:grid;gap:4px;text-align:left;padding:7px;grid-template-columns:minmax(0,1fr);font-size:12px}
+ #keyPicker .pickSlots button+button{padding:5px}
+ .pickFoot #pickHint{order:-1;flex-basis:100%;text-align:left}
+ .pickFoot button{font-size:12px;padding:8px}
+ .pickFoot .primary{min-width:52px}
+ .pickTabs button{padding:8px 16px}
+ #pickTitle{font-size:14px}
+}
 @keyframes appear{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes settle{from{transform:translateY(7px);opacity:.2}to{transform:none;opacity:1}}
@@ -556,10 +585,10 @@ body:is([data-page="1"],[data-page="2"],[data-page="6"],[data-page="8"]) #panel{
  [data-page="1"] #advanced>#bindings,[data-page="2"] .tuning>#editor{grid-column:2;grid-row:1/-1;border-top:none;margin:0;padding:0 9px 0 var(--gap);border-left:1px solid var(--line);overflow:auto;max-height:100%;scroll-padding-top:80px}
  #bindings>summary{font-size:16px;padding-top:0;color:var(--ink)}
  [data-page="1"] #matrix>label,.bindHeader{display:grid;grid-template-columns:minmax(70px,1.15fr) repeat(3,minmax(0,1fr)) minmax(68px,.8fr);gap:8px;align-items:center}
- [data-page="1"] #matrix>label{padding:8px 5px}
+ [data-page="1"] #matrix>label{padding:clamp(4px,calc(3vh - 23px),8px) 5px}
  [data-page="1"] #matrix>label>span{grid-column:1!important;flex-wrap:wrap;margin:0;font:600 14px var(--mono);gap:4px 9px}
  [data-page="1"] #matrix .keyPick:before{content:none}
- [data-page="1"] #matrix .keyPick{height:34px}
+ [data-page="1"] #matrix .keyPick{min-height:34px;padding-block:4px}
  .bindHeader{position:sticky;top:0;z-index:2;padding:9px 5px;background:#1f2327;color:#a2acb6;border-radius:7px;font-size:12px;text-align:center}
  .bindHeader span:first-child{text-align:left;padding-left:6px}
  #advanced #layer{flex:1 0 100%;margin-bottom:6px}
