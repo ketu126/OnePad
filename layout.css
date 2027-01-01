@@ -631,3 +631,23 @@ body:is([data-page="1"],[data-page="2"],[data-page="6"],[data-page="8"]) #panel{
 @media(max-width:400px){
  #syncState[data-state]:not([data-state=""]){position:fixed;bottom:0;left:0;max-width:100%;background:var(--bg);z-index:6}
 }
+
+body[data-page="9"] #stage{display:none}
+body[data-page="9"] #panel{grid-column:2/-1;margin-left:max(0px,calc(var(--pad) - 20px))}
+#hardware[data-page="9"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pad)}
+#otaPanel,#wiredPanel{min-width:0}
+#wiredPanel{border-left:1px solid var(--line);padding-left:var(--pad)}
+#otaPanel>.row:first-child{margin:0;justify-content:space-between}
+#otaPanel .ready,#otaPanel h2,#otaStatus{color:var(--lime)}
+#otaPanel h3{margin-top:28px;font-size:14px}
+#otaPanel ol{padding-left:18px;color:var(--sub);line-height:2}
+#otaFileLabel{display:grid;gap:10px;border:1px dashed #485059;border-radius:10px;padding:16px;background:var(--bg)}
+#otaFile{width:100%;overflow:hidden;color:var(--sub)}
+#otaFile::file-selector-button{cursor:pointer;border:0;padding:6px 12px;border-radius:6px;margin-right:12px;background:#32393f;color:var(--ink)}
+#otaStatus:empty{display:none}
+#otaPackage,#otaStatus{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:900px){
+ body[data-page="9"] #panel{grid-column:1/-1;margin-left:0}
+ #hardware[data-page="9"]{grid-template-columns:minmax(0,1fr)}
+ #wiredPanel{border:0;border-top:1px solid var(--line);padding:20px 0}
+}

@@ -3,16 +3,16 @@ let busy=false;
 window.addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue=''}});
 window.flashPanel=async box=>{
  if(location.origin!=='http://127.0.0.1:3228'){
-  box.innerHTML='<h2>TL3228X 固件烧录需要本地工具</h2>'+
-   '<p>本页可以通过 WebHID 配置已烧录的手柄。请使用桌面 Chrome 或 Edge，以 USB 数据线连接 J6，再点「连接设备」。</p>'+
-   '<p>首次烧录请在 Windows 电脑解压 OnePad 网页驱动包，运行 Start-OnePad.cmd。核对板型和供电后，使用 J12 调试口。三块板须使用相同无线速率。</p>'+
+  box.innerHTML='<h2>首次安装与有线恢复 · TL3228X</h2>'+
+   '<p>OTA 为实验功能，尚未完成实机验证。原版 V1.15 不支持无线升级。请先为三块板分别安装同一套 OTA 基础固件，并完成左右配对。</p>'+
+   '<p>首次安装和故障恢复使用 Windows 本地 BDT 工具和 J12 调试口。接收器自身只能有线更新。请先备份整片 Flash，并核对角色和无线速率。</p><p>日常升级时，使用桌面 Chrome 或 Edge，以 USB 数据线连接接收器 J6，再点「连接设备」。</p>'+
    '<a href="wiring.html" target="_blank" rel="noopener">查看接线和上电说明</a>';
   return
  }
  box.innerHTML='<h2>TL3228X · 泰凌 BDT 烧录</h2>'+
  '<p>使用 TL3228X EVK 的 J12 调试口，选择 SWS。只连接一个烧录器和一块目标板。J6 用于正常游戏和 WebHID 配置。</p>'+
  '<p>先在管理页导出原配置。程序会备份即将覆盖的扇区，然后写入并逐字节回读。烧录期间保持供电。选择的板型决定左右角色，工具无法判断实物朝向。</p>'+
- '<p>三块板必须使用相同无线速率。4 Mbps 为性能测试版，2 Mbps 用于排查链路问题。两者均待实机验证。</p>'+
+ '<p>随附 V1.15 镜像不含 OTA。三块板必须使用相同无线速率。4 Mbps 为性能测试版，2 Mbps 用于排查链路问题。两者均待实机验证。</p>'+
  '<div class="row"><select aria-label="无线速率" id="tlRate"><option value="4">4 Mbps · 主固件</option><option value="2">2 Mbps · 诊断</option></select><select aria-label="固件板型" id="tlImage"><option value="">选择目标板</option></select>'+
  '<button id="tlProbe">检测烧录器</button><button disabled class="primary" id="tlWrite">烧录并校验</button></div>'+
  '<p class="muted" id="tlDigest" style="overflow-wrap:anywhere"></p><p id="tlLog" role="status" style="overflow-wrap:anywhere"></p>'+

@@ -179,7 +179,7 @@ form.onsubmit=e=>{
  paintProfiles();dialog.close();
  try{localStorage.setItem(profileKey,JSON.stringify(styles))}catch{notice('浏览器存储不可用，配置外观仅本次生效。',true)}
 };
-const names=['设备总览','按键映射','摇杆调校','扳机校准','陀螺仪','电源管理','配置管理','灯光设置','回报率','固件烧录','触摸设置','快捷轮盘'];
+const names=['设备总览','按键映射','摇杆调校','扳机校准','陀螺仪','电源管理','配置管理','灯光设置','回报率','固件升级','触摸设置','快捷轮盘'];
 window.sampleOptions=(parent,gyro)=>{
  if(device&&!window.sampleCap)return;
  const row=document.createElement('label'),sel=document.createElement('select');
